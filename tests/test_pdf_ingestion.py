@@ -92,5 +92,34 @@ class PDFIngestionTests(unittest.TestCase):
             self.assertNotIn("doc.pdf", manifest.read_text())
 
 
+    def test_real_tesseract_ocr_on_image_only_pdf(self):
+        import shutil
+        from io import BytesIO
+        from PIL import Image, ImageDraw, ImageFont
+        if shutil.which("tesseract") is None:
+            self.skipTest("Tesseract system binary is not installed")
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "scanned-bol.pdf"
+            image = Image.new("RGB", (1800, 500), "white")
+            draw = ImageDraw.Draw(image)
+            font = ImageFont.load_default(size=64)
+            draw.text((80, 80), "BILL OF LADING", fill="black", font=font)
+            draw.text((80, 240), "GROSS WEIGHT 1200 KG", fill="black", font=font)
+            stream = BytesIO()
+            image.save(stream, format="PNG")
+            document = fitz.open()
+            page = document.new_page(width=900, height=250)
+            page.insert_image(page.rect, stream=stream.getvalue())
+            document.save(path)
+            document.close()
+            result = ingest_pdf(path, document_type="bill_of_lading", tenant_id="tenant-1", redaction_key=KEY)
+            extracted = result.chunks[0].text.upper()
+            self.assertEqual(result.ocr_page_count, 1)
+            self.assertIn("BILL OF LADING", extracted)
+            self.assertIn("GROSS WEIGHT", extracted)
+            self.assertIn("1200", extracted)
+
+
+
 if __name__ == "__main__":
     unittest.main()
