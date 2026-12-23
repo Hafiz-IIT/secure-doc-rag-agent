@@ -1,6 +1,6 @@
 import unittest
 
-from secure_doc_rag_agent import Chunk, RetrievalAuthorization, SecureDocRAG
+from secure_doc_rag_agent import Chunk, RetrievalAuthority, RetrievalAuthorization, SecureDocRAG
 
 
 class SecureDocRAGTests(unittest.TestCase):
@@ -12,22 +12,27 @@ class SecureDocRAGTests(unittest.TestCase):
         self.assertEqual(packet["sources"][0]["source"], "invoice")
 
     def test_sensitive_chunk_filtered_by_default_and_authorized_explicitly(self):
-        rag = SecureDocRAG()
+        key = b"test-only-signing-key-with-32-bytes!!"
+        rag = SecureDocRAG(authorization_verification_key=key)
         rag.add(Chunk("a", "private-note", "customer passport number", sensitivity="private"))
-        self.assertEqual(rag.retrieve("passport number"), [])
-        auth = RetrievalAuthorization(
-            principal_id="reviewer-1",
-            tenant_id="default",
+        self.assertEqual(rag.retrieve("passport number", now=100), [])
+        auth = RetrievalAuthority(key).issue(
+            "reviewer-1", "default",
             allowed_sensitivities=("normal", "private"),
+            expires_at=200,
         )
-        self.assertEqual(len(rag.retrieve("passport number", authorization=auth)), 1)
+        self.assertEqual(len(rag.retrieve("passport number", authorization=auth, now=100)), 1)
 
     def test_tenant_isolation(self):
         rag = SecureDocRAG()
         rag.add(Chunk("a", "tenant-a-doc", "shipment delayed", tenant_id="tenant-a"))
         rag.add(Chunk("a", "tenant-b-doc", "shipment delayed", tenant_id="tenant-b"))
-        auth_a = RetrievalAuthorization("principal-a", "tenant-a")
-        hits = rag.retrieve("shipment delayed", authorization=auth_a)
+        key = b"test-only-signing-key-with-32-bytes!!"
+        rag = SecureDocRAG(authorization_verification_key=key)
+        rag.add(Chunk("a", "tenant-a-doc", "shipment delayed", tenant_id="tenant-a"))
+        rag.add(Chunk("a", "tenant-b-doc", "shipment delayed", tenant_id="tenant-b"))
+        auth_a = RetrievalAuthority(key).issue("principal-a", "tenant-a", expires_at=200)
+        hits = rag.retrieve("shipment delayed", authorization=auth_a, now=100)
         self.assertEqual([hit.chunk.source for hit in hits], ["tenant-a-doc"])
 
     def test_duplicate_chunk_ids_within_tenant_are_rejected(self):
@@ -37,20 +42,47 @@ class SecureDocRAGTests(unittest.TestCase):
             rag.add(Chunk("same", "two", "shipment delayed"))
 
     def test_same_chunk_id_in_different_tenants_is_allowed(self):
-        rag = SecureDocRAG()
+        key = b"test-only-signing-key-with-32-bytes!!"
+        rag = SecureDocRAG(authorization_verification_key=key)
         rag.add(Chunk("same", "tenant-a", "shipment delayed", tenant_id="tenant-a"))
         rag.add(Chunk("same", "tenant-b", "shipment delayed", tenant_id="tenant-b"))
         self.assertEqual(len(rag.retrieve("shipment delayed")), 0)
-        self.assertEqual(
-            len(rag.retrieve("shipment delayed", authorization=RetrievalAuthorization("a", "tenant-a"))),
-            1,
-        )
+        auth = RetrievalAuthority(key).issue("a", "tenant-a", expires_at=200)
+        self.assertEqual(len(rag.retrieve("shipment delayed", authorization=auth, now=100)), 1)
 
     def test_minimum_evidence_gate(self):
         rag = SecureDocRAG()
         rag.add(Chunk("a", "one", "shipment delayed"))
         packet = rag.evidence_packet("shipment delayed", min_hits=2)
         self.assertFalse(packet["sufficient_evidence"])
+
+    def test_unsigned_or_tampered_authorization_is_rejected(self):
+        key = b"test-only-signing-key-with-32-bytes!!"
+        rag = SecureDocRAG(authorization_verification_key=key)
+        rag.add(Chunk("a", "private", "passport number", sensitivity="private"))
+        forged = RetrievalAuthorization("attacker", "default", ("private",), 200, "not-a-signature")
+        with self.assertRaises(PermissionError):
+            rag.retrieve("passport number", authorization=forged, now=100)
+        issued = RetrievalAuthority(key).issue("reviewer", "default", allowed_sensitivities=("private",), expires_at=200)
+        tampered = RetrievalAuthorization("attacker", "default", ("private",), 200, issued.signature)
+        with self.assertRaises(PermissionError):
+            rag.retrieve("passport number", authorization=tampered, now=100)
+
+    def test_expired_authorization_is_rejected(self):
+        key = b"test-only-signing-key-with-32-bytes!!"
+        rag = SecureDocRAG(authorization_verification_key=key)
+        rag.add(Chunk("a", "private", "passport number", sensitivity="private"))
+        auth = RetrievalAuthority(key).issue("reviewer", "default", allowed_sensitivities=("private",), expires_at=100)
+        with self.assertRaises(PermissionError):
+            rag.retrieve("passport number", authorization=auth, now=100)
+
+    def test_authorization_requires_a_trusted_verification_key(self):
+        auth = RetrievalAuthority(b"test-only-signing-key-with-32-bytes!!").issue(
+            "reviewer", "default", allowed_sensitivities=("private",), expires_at=200
+        )
+        rag = SecureDocRAG()
+        with self.assertRaises(PermissionError):
+            rag.retrieve("passport number", authorization=auth, now=100)
 
     def test_invalid_query_and_numeric_limits_are_rejected(self):
         rag = SecureDocRAG()
@@ -77,8 +109,11 @@ class SecureDocRAGTests(unittest.TestCase):
     def test_empty_authorized_sensitivity_set_returns_no_hits(self):
         rag = SecureDocRAG()
         rag.add(Chunk("a", "invoice", "gross weight"))
-        auth = RetrievalAuthorization("principal", "default", allowed_sensitivities=())
-        self.assertEqual(rag.retrieve("gross weight", authorization=auth), [])
+        key = b"test-only-signing-key-with-32-bytes!!"
+        rag = SecureDocRAG(authorization_verification_key=key)
+        rag.add(Chunk("a", "invoice", "gross weight"))
+        auth = RetrievalAuthority(key).issue("principal", "default", allowed_sensitivities=(), expires_at=200)
+        self.assertEqual(rag.retrieve("gross weight", authorization=auth, now=100), [])
 
 
 if __name__ == "__main__":
