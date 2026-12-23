@@ -45,6 +45,19 @@ python -m unittest discover -s tests -v
 - citation-preserving drafts
 - deterministic tests + CI
 
+## Security and implementation boundaries
+
+This repository is an inspectable retrieval prototype, not a production secure-RAG service.
+
+- Retrieval is lexical token-overlap ranking, not semantic/vector search or hybrid retrieval.
+- The response layer concatenates retrieved source snippets extractively; it does not call an LLM or independently verify that a snippet entails the query.
+- RetrievalAuthorization checks the shape of caller-supplied scope metadata. It does not authenticate the principal, issue signed capabilities, or establish authorization by itself.
+- Tenant and sensitivity filtering are application-level controls tested in this prototype, not a substitute for a deployed identity, policy and storage boundary.
+- The implementation is in-memory. It does not provide encrypted persistence, key management, OCR, document malware scanning, redaction, or formal privacy guarantees.
+- Source/provenance fields are supplied metadata; they are not cryptographic proof of origin or truth.
+
+Do not load real confidential customer documents into this prototype as though it were a hardened production environment.
+
 ## Boundary
 
 This is a controlled retrieval prototype—not a production enterprise RAG platform and not a claim of secure handling of arbitrary confidential data.
