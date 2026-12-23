@@ -1,1 +1,1 @@
-# No third-party runtime dependencies for the current prototype.
+PyMuPDF>=1.24,<2
