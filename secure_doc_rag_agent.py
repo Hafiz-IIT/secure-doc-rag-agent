@@ -1,6 +1,11 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+import hashlib
+import hmac
+import json
+import math
+import time
 import unicodedata
 
 
@@ -50,6 +55,8 @@ class RetrievalAuthorization:
     principal_id: str
     tenant_id: str
     allowed_sensitivities: tuple[str, ...] = ("normal",)
+    expires_at: float = 0.0
+    signature: str = ""
 
     def __post_init__(self):
         _require_text(self.principal_id, "principal_id")
@@ -58,6 +65,43 @@ class RetrievalAuthorization:
             raise ValueError("allowed_sensitivities must be a tuple")
         if any(not isinstance(value, str) or not value.strip() for value in self.allowed_sensitivities):
             raise ValueError("allowed_sensitivities must contain non-empty strings")
+        if isinstance(self.expires_at, bool) or not isinstance(self.expires_at, (int, float)) or not math.isfinite(self.expires_at):
+            raise ValueError("expires_at must be a finite timestamp")
+        if not isinstance(self.signature, str):
+            raise ValueError("signature must be a string")
+
+
+def _capability_payload(principal_id: str, tenant_id: str, allowed_sensitivities: tuple[str, ...], expires_at: float) -> bytes:
+    return json.dumps({
+        "principal_id": principal_id,
+        "tenant_id": tenant_id,
+        "allowed_sensitivities": sorted(allowed_sensitivities),
+        "expires_at": expires_at,
+    }, sort_keys=True, separators=(",", ":")).encode("utf-8")
+
+
+class RetrievalAuthority:
+    """Issues integrity-protected scope capabilities for a trusted app boundary.
+
+    The issuer must authenticate the principal before calling issue(). The
+    signing key must remain outside untrusted request handlers and be shared
+    with the retrieval service through a secret-management boundary.
+    """
+    def __init__(self, signing_key: bytes):
+        if not isinstance(signing_key, bytes) or len(signing_key) < 32:
+            raise ValueError("signing_key must contain at least 32 bytes")
+        self._key = signing_key
+
+    def issue(self, principal_id: str, tenant_id: str, *, allowed_sensitivities: tuple[str, ...] = ("normal",), expires_at: float) -> RetrievalAuthorization:
+        _require_text(principal_id, "principal_id")
+        _require_text(tenant_id, "tenant_id")
+        if not isinstance(allowed_sensitivities, tuple) or any(not isinstance(v, str) or not v.strip() for v in allowed_sensitivities):
+            raise ValueError("allowed_sensitivities must be a tuple of non-empty strings")
+        if isinstance(expires_at, bool) or not isinstance(expires_at, (int, float)) or not math.isfinite(expires_at):
+            raise ValueError("expires_at must be a finite timestamp")
+        payload = _capability_payload(principal_id, tenant_id, allowed_sensitivities, float(expires_at))
+        signature = hmac.new(self._key, payload, hashlib.sha256).hexdigest()
+        return RetrievalAuthorization(principal_id, tenant_id, allowed_sensitivities, float(expires_at), signature)
 
 
 @dataclass(frozen=True)
@@ -67,8 +111,25 @@ class RetrievalHit:
 
 
 class SecureDocRAG:
-    def __init__(self):
+    def __init__(self, *, authorization_verification_key: bytes | None = None):
+        if authorization_verification_key is not None and (
+            not isinstance(authorization_verification_key, bytes) or len(authorization_verification_key) < 32
+        ):
+            raise ValueError("authorization_verification_key must contain at least 32 bytes")
+        self._authorization_key = authorization_verification_key
         self._chunks: list[Chunk] = []
+
+    def _verify_authorization(self, authorization: RetrievalAuthorization, now: float) -> bool:
+        if self._authorization_key is None or authorization.expires_at <= now:
+            return False
+        payload = _capability_payload(
+            authorization.principal_id,
+            authorization.tenant_id,
+            authorization.allowed_sensitivities,
+            authorization.expires_at,
+        )
+        expected = hmac.new(self._authorization_key, payload, hashlib.sha256).hexdigest()
+        return hmac.compare_digest(expected, authorization.signature)
 
     def add(self, chunk: Chunk) -> None:
         if not isinstance(chunk, Chunk):
@@ -88,15 +149,21 @@ class SecureDocRAG:
         *,
         authorization: RetrievalAuthorization | None = None,
         top_k: int = 3,
+        now: float | None = None,
     ) -> list[RetrievalHit]:
         _require_text(query, "query")
         self._validate_positive_int(top_k, "top_k")
+        current_time = time.time() if now is None else float(now)
+        if not math.isfinite(current_time):
+            raise ValueError("now must be finite")
         if authorization is None:
             tenant_id = "default"
             allowed_sensitivities = ("normal",)
         else:
             if not isinstance(authorization, RetrievalAuthorization):
                 raise TypeError("authorization must be a RetrievalAuthorization")
+            if not self._verify_authorization(authorization, current_time):
+                raise PermissionError("retrieval authorization is invalid, expired, or not trusted")
             tenant_id = authorization.tenant_id
             allowed_sensitivities = authorization.allowed_sensitivities
         if not allowed_sensitivities:
@@ -122,9 +189,10 @@ class SecureDocRAG:
         min_hits: int = 1,
         authorization: RetrievalAuthorization | None = None,
         top_k: int = 3,
+        now: float | None = None,
     ) -> dict:
         self._validate_positive_int(min_hits, "min_hits")
-        hits = self.retrieve(query, authorization=authorization, top_k=top_k)
+        hits = self.retrieve(query, authorization=authorization, top_k=top_k, now=now)
         return {
             "query": query,
             "sufficient_evidence": len(hits) >= min_hits,

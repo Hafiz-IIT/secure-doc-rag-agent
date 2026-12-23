@@ -1,7 +1,7 @@
 import unittest
 
 from grounded_response import extractive_draft
-from secure_doc_rag_agent import Chunk, RetrievalAuthorization, SecureDocRAG
+from secure_doc_rag_agent import Chunk, RetrievalAuthority, SecureDocRAG
 
 
 class GroundedResponseTests(unittest.TestCase):
@@ -21,14 +21,17 @@ class GroundedResponseTests(unittest.TestCase):
         self.assertIsNone(draft.answer)
 
     def test_sensitive_draft_requires_explicit_authorization(self):
-        rag = SecureDocRAG()
+        key = b"test-only-signing-key-with-32-bytes!!"
+        rag = SecureDocRAG(authorization_verification_key=key)
         rag.add(Chunk("c1", "private", "passport number 12345", sensitivity="private"))
         denied = extractive_draft(rag, "passport number")
         self.assertFalse(denied.sufficient_evidence)
         allowed = extractive_draft(
             rag,
             "passport number",
-            authorization=RetrievalAuthorization("reviewer", "default", ("private",)),
+            authorization=RetrievalAuthority(key).issue(
+                "reviewer", "default", allowed_sensitivities=("private",), expires_at=4_102_444_800
+            ),
         )
         self.assertTrue(allowed.sufficient_evidence)
 
