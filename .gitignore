@@ -1,0 +1,9 @@
+# Private operational documents and extracted content
+private_ingest/
+private-documents/
+*.pdf
+*.tif
+*.tiff
+*.png
+*.jpg
+*.jpeg
