@@ -25,7 +25,7 @@ class SecureDocRAGTests(unittest.TestCase):
 
     def test_tenant_isolation(self):
         rag = SecureDocRAG()
-        rag.add(Chunk("a", "tenant-a-doc", "shipment delayed", tenant_id="tenant-a", owner_id="principal-a"))
+        rag.add(Chunk("a", "tenant-a-doc", "shipment delayed", tenant_id="tenant-a", owner_id="user-a"))
         rag.add(Chunk("a", "tenant-b-doc", "shipment delayed", tenant_id="tenant-b"))
         key = b"test-only-signing-key-with-32-bytes!!"
         rag = SecureDocRAG(authorization_verification_key=key)
