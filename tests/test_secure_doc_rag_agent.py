@@ -13,15 +13,15 @@ class SecureDocRAGTests(unittest.TestCase):
 
     def test_sensitive_chunk_filtered_by_default_and_authorized_explicitly(self):
         key = b"test-only-signing-key-with-32-bytes!!"
-        rag = SecureDocRAG(authorization_verification_key=key)
+        rag = SecureDocRAG(authorization_verification_key=key, clock=lambda: 100)
         rag.add(Chunk("a", "private-note", "customer passport number", sensitivity="private"))
-        self.assertEqual(rag.retrieve("passport number", now=100), [])
+        self.assertEqual(rag.retrieve("passport number"), [])
         auth = RetrievalAuthority(key).issue(
             "reviewer-1", "default",
             allowed_sensitivities=("normal", "private"),
             expires_at=200,
         )
-        self.assertEqual(len(rag.retrieve("passport number", authorization=auth, now=100)), 1)
+        self.assertEqual(len(rag.retrieve("passport number", authorization=auth)), 1)
 
     def test_tenant_isolation(self):
         rag = SecureDocRAG()
@@ -32,7 +32,7 @@ class SecureDocRAGTests(unittest.TestCase):
         rag.add(Chunk("a", "tenant-a-doc", "shipment delayed", tenant_id="tenant-a"))
         rag.add(Chunk("a", "tenant-b-doc", "shipment delayed", tenant_id="tenant-b"))
         auth_a = RetrievalAuthority(key).issue("principal-a", "tenant-a", expires_at=200)
-        hits = rag.retrieve("shipment delayed", authorization=auth_a, now=100)
+        hits = rag.retrieve("shipment delayed", authorization=auth_a)
         self.assertEqual([hit.chunk.source for hit in hits], ["tenant-a-doc"])
 
     def test_duplicate_chunk_ids_within_tenant_are_rejected(self):
@@ -48,7 +48,7 @@ class SecureDocRAGTests(unittest.TestCase):
         rag.add(Chunk("same", "tenant-b", "shipment delayed", tenant_id="tenant-b"))
         self.assertEqual(len(rag.retrieve("shipment delayed")), 0)
         auth = RetrievalAuthority(key).issue("a", "tenant-a", expires_at=200)
-        self.assertEqual(len(rag.retrieve("shipment delayed", authorization=auth, now=100)), 1)
+        self.assertEqual(len(rag.retrieve("shipment delayed", authorization=auth)), 1)
 
     def test_minimum_evidence_gate(self):
         rag = SecureDocRAG()
@@ -62,11 +62,11 @@ class SecureDocRAGTests(unittest.TestCase):
         rag.add(Chunk("a", "private", "passport number", sensitivity="private"))
         forged = RetrievalAuthorization("attacker", "default", ("private",), 200, "not-a-signature")
         with self.assertRaises(PermissionError):
-            rag.retrieve("passport number", authorization=forged, now=100)
+            rag.retrieve("passport number", authorization=forged)
         issued = RetrievalAuthority(key).issue("reviewer", "default", allowed_sensitivities=("private",), expires_at=200)
         tampered = RetrievalAuthorization("attacker", "default", ("private",), 200, issued.signature)
         with self.assertRaises(PermissionError):
-            rag.retrieve("passport number", authorization=tampered, now=100)
+            rag.retrieve("passport number", authorization=tampered)
 
     def test_expired_authorization_is_rejected(self):
         key = b"test-only-signing-key-with-32-bytes!!"
@@ -74,7 +74,7 @@ class SecureDocRAGTests(unittest.TestCase):
         rag.add(Chunk("a", "private", "passport number", sensitivity="private"))
         auth = RetrievalAuthority(key).issue("reviewer", "default", allowed_sensitivities=("private",), expires_at=100)
         with self.assertRaises(PermissionError):
-            rag.retrieve("passport number", authorization=auth, now=100)
+            rag.retrieve("passport number", authorization=auth)
 
     def test_authorization_requires_a_trusted_verification_key(self):
         auth = RetrievalAuthority(b"test-only-signing-key-with-32-bytes!!").issue(
@@ -113,7 +113,7 @@ class SecureDocRAGTests(unittest.TestCase):
         rag = SecureDocRAG(authorization_verification_key=key)
         rag.add(Chunk("a", "invoice", "gross weight"))
         auth = RetrievalAuthority(key).issue("principal", "default", allowed_sensitivities=(), expires_at=200)
-        self.assertEqual(rag.retrieve("gross weight", authorization=auth, now=100), [])
+        self.assertEqual(rag.retrieve("gross weight", authorization=auth), [])
 
 
 if __name__ == "__main__":
