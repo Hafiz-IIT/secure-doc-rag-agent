@@ -11,4 +11,4 @@ license={text="MIT"}
 authors=[{name="Syed Hafiz Ali"}]
 
 [tool.setuptools]
-py-modules=["secure_doc_rag_agent", "pdf_ingestion"]
+py-modules=["secure_doc_rag_agent", "pdf_ingestion", "grounded_response"]
