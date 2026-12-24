@@ -41,5 +41,18 @@ class GroundedResponseTests(unittest.TestCase):
             extractive_draft(rag, "query", max_snippets=0)
 
 
+    def test_snippet_limit_cannot_understate_minimum_evidence(self):
+        rag = SecureDocRAG()
+        for i in range(4):
+            rag.add(Chunk(str(i), f"source-{i}", "shared shipment evidence"))
+        with self.assertRaisesRegex(ValueError, "at least min_hits"):
+            extractive_draft(rag, "shared shipment", min_hits=4, max_snippets=3)
+
+    def test_min_hits_must_be_positive_integer(self):
+        for invalid in (0, -1, True, "2"):
+            with self.subTest(min_hits=invalid), self.assertRaisesRegex(ValueError, "min_hits"):
+                extractive_draft(SecureDocRAG(), "query", min_hits=invalid)
+
+
 if __name__ == "__main__":
     unittest.main()
