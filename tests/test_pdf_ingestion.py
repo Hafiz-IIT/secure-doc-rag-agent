@@ -54,6 +54,29 @@ class PDFIngestionTests(unittest.TestCase):
             self.assertEqual(result.chunks[0].extraction_method, "tesseract-ocr")
             self.assertIn("[[CONTAINER_", result.chunks[0].text)
 
+    def test_rejects_invalid_ingestion_parameter_types(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "invoice.pdf"
+            make_pdf(path, "Invoice number INV-100. Gross weight 1200 kg.")
+            base = {"document_type": "invoice", "tenant_id": "tenant-1", "redaction_key": KEY, "enable_ocr": False}
+            for override in (
+                {"document_type": 12},
+                {"tenant_id": None},
+                {"sensitivity": 5},
+                {"max_bytes": 1.5},
+                {"max_pages": True},
+                {"min_text_chars": 2.5},
+                {"enable_ocr": "yes"},
+            ):
+                args = dict(base)
+                args.update(override)
+                with self.subTest(override=override), self.assertRaises(ValueError):
+                    ingest_pdf(path, **args)
+
+    def test_rejects_invalid_pdf_path_type(self):
+        with self.assertRaises(PDFIngestionError):
+            ingest_pdf(None, document_type="invoice", tenant_id="t1", redaction_key=KEY)
+
     def test_rejects_non_pdf_and_empty_pdf(self):
         with tempfile.TemporaryDirectory() as directory:
             txt = Path(directory) / "document.txt"

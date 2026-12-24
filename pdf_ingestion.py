@@ -104,15 +104,19 @@ def ingest_pdf(
     max_bytes: int = 50 * 1024 * 1024,
     max_pages: int = 500,
 ) -> PDFIngestionResult:
+    if not isinstance(pdf_path, (str, Path)) or not str(pdf_path).strip():
+        raise PDFIngestionError("pdf_path must be a non-empty path")
     path = Path(pdf_path)
     if not path.is_file() or path.suffix.lower() != ".pdf":
         raise PDFIngestionError("pdf_path must point to an existing .pdf file")
-    if not document_type.strip() or not tenant_id.strip() or not sensitivity.strip():
-        raise ValueError("document_type, tenant_id and sensitivity must be non-empty")
-    if isinstance(max_bytes, bool) or max_bytes <= 0 or isinstance(max_pages, bool) or max_pages <= 0:
-        raise ValueError("max_bytes and max_pages must be positive integers")
-    if isinstance(min_text_chars, bool) or min_text_chars < 1:
-        raise ValueError("min_text_chars must be a positive integer")
+    for name, value in (("document_type", document_type), ("tenant_id", tenant_id), ("sensitivity", sensitivity)):
+        if not isinstance(value, str) or not value.strip():
+            raise ValueError(f"{name} must be a non-empty string")
+    for name, value in (("max_bytes", max_bytes), ("max_pages", max_pages), ("min_text_chars", min_text_chars)):
+        if isinstance(value, bool) or not isinstance(value, int) or value <= 0:
+            raise ValueError(f"{name} must be a positive integer")
+    if not isinstance(enable_ocr, bool):
+        raise ValueError("enable_ocr must be a boolean")
     if path.stat().st_size > max_bytes:
         raise PDFIngestionError("PDF exceeds configured maximum size")
     if not isinstance(redaction_key, bytes) or len(redaction_key) < 32:
