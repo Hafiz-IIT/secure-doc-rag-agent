@@ -115,6 +115,12 @@ class SecureDocRAGTests(unittest.TestCase):
         auth = RetrievalAuthority(key).issue("principal", "default", allowed_sensitivities=(), expires_at=200)
         self.assertEqual(rag.retrieve("gross weight", authorization=auth, now=100), [])
 
+    def test_boolean_or_non_numeric_retrieval_time_is_rejected(self):
+        rag = SecureDocRAG()
+        for invalid in (True, "100", float("nan"), float("inf")):
+            with self.subTest(invalid=invalid), self.assertRaisesRegex(ValueError, "now"):
+                rag.retrieve("shipment", now=invalid)
+
 
 if __name__ == "__main__":
     unittest.main()

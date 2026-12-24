@@ -153,6 +153,8 @@ class SecureDocRAG:
     ) -> list[RetrievalHit]:
         _require_text(query, "query")
         self._validate_positive_int(top_k, "top_k")
+        if now is not None and (isinstance(now, bool) or not isinstance(now, (int, float))):
+            raise ValueError("now must be a finite numeric timestamp")
         current_time = time.time() if now is None else float(now)
         if not math.isfinite(current_time):
             raise ValueError("now must be finite")
