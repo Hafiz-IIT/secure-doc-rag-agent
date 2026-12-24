@@ -14,7 +14,7 @@ class SecureDocRAGTests(unittest.TestCase):
     def test_sensitive_chunk_filtered_by_default_and_authorized_explicitly(self):
         key = b"test-only-signing-key-with-32-bytes!!"
         rag = SecureDocRAG(authorization_verification_key=key)
-        rag.add(Chunk("a", "private-note", "customer passport number", sensitivity="private"))
+        rag.add(Chunk("a", "private-note", "customer passport number", sensitivity="private", owner_id="reviewer-1"))
         self.assertEqual(rag.retrieve("passport number", now=100), [])
         auth = RetrievalAuthority(key).issue(
             "reviewer-1", "default",
@@ -25,7 +25,7 @@ class SecureDocRAGTests(unittest.TestCase):
 
     def test_tenant_isolation(self):
         rag = SecureDocRAG()
-        rag.add(Chunk("a", "tenant-a-doc", "shipment delayed", tenant_id="tenant-a"))
+        rag.add(Chunk("a", "tenant-a-doc", "shipment delayed", tenant_id="tenant-a", owner_id="user-a"))
         rag.add(Chunk("a", "tenant-b-doc", "shipment delayed", tenant_id="tenant-b"))
         key = b"test-only-signing-key-with-32-bytes!!"
         rag = SecureDocRAG(authorization_verification_key=key)
@@ -44,7 +44,7 @@ class SecureDocRAGTests(unittest.TestCase):
     def test_same_chunk_id_in_different_tenants_is_allowed(self):
         key = b"test-only-signing-key-with-32-bytes!!"
         rag = SecureDocRAG(authorization_verification_key=key)
-        rag.add(Chunk("same", "tenant-a", "shipment delayed", tenant_id="tenant-a"))
+        rag.add(Chunk("same", "tenant-a", "shipment delayed", tenant_id="tenant-a", owner_id="a"))
         rag.add(Chunk("same", "tenant-b", "shipment delayed", tenant_id="tenant-b"))
         self.assertEqual(len(rag.retrieve("shipment delayed")), 0)
         auth = RetrievalAuthority(key).issue("a", "tenant-a", expires_at=200)
@@ -114,6 +114,23 @@ class SecureDocRAGTests(unittest.TestCase):
         rag.add(Chunk("a", "invoice", "gross weight"))
         auth = RetrievalAuthority(key).issue("principal", "default", allowed_sensitivities=(), expires_at=200)
         self.assertEqual(rag.retrieve("gross weight", authorization=auth, now=100), [])
+
+
+    def test_owner_isolation_and_explicit_sharing(self):
+        key = b"test-only-signing-key-with-32-bytes!!"
+        rag = SecureDocRAG(authorization_verification_key=key)
+        rag.add(Chunk("owner", "owner-doc", "shipment weight 1200", tenant_id="tenant-a", owner_id="user-a"))
+        rag.add(Chunk("private", "private-doc", "shipment weight 1300", tenant_id="tenant-a", owner_id="user-b"))
+        rag.add(Chunk("shared", "shared-doc", "shipment weight 1400", tenant_id="tenant-a", owner_id="user-b", allowed_readers=("user-a",)))
+        auth = RetrievalAuthority(key).issue("user-a", "tenant-a", expires_at=200)
+        hits = rag.retrieve("shipment weight", authorization=auth, now=100)
+        self.assertEqual({hit.chunk.chunk_id for hit in hits}, {"owner", "shared"})
+
+    def test_allowed_readers_must_be_unique_non_empty_identities(self):
+        with self.assertRaisesRegex(ValueError, "allowed_readers"):
+            Chunk("x", "doc", "text", allowed_readers=("user-a", " "))
+        with self.assertRaisesRegex(ValueError, "unique"):
+            Chunk("x", "doc", "text", allowed_readers=("user-a", "user-a"))
 
     def test_boolean_or_non_numeric_retrieval_time_is_rejected(self):
         rag = SecureDocRAG()

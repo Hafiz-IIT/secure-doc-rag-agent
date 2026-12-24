@@ -39,10 +39,18 @@ class Chunk:
     sensitivity: str = "normal"
     provenance: str = "uploaded-document"
     tenant_id: str = "default"
+    owner_id: str | None = None
+    allowed_readers: tuple[str, ...] = ()
 
     def __post_init__(self):
         for field in ("chunk_id", "source", "text", "sensitivity", "provenance", "tenant_id"):
             _require_text(getattr(self, field), field)
+        if self.owner_id is not None:
+            _require_text(self.owner_id, "owner_id")
+        if not isinstance(self.allowed_readers, tuple) or any(not isinstance(reader, str) or not reader.strip() for reader in self.allowed_readers):
+            raise ValueError("allowed_readers must be a tuple of non-empty identities")
+        if len(set(self.allowed_readers)) != len(self.allowed_readers):
+            raise ValueError("allowed_readers must be unique")
 
 
 @dataclass(frozen=True)
@@ -160,6 +168,7 @@ class SecureDocRAG:
             raise ValueError("now must be finite")
         if authorization is None:
             tenant_id = "default"
+            principal_id = "default"
             allowed_sensitivities = ("normal",)
         else:
             if not isinstance(authorization, RetrievalAuthorization):
@@ -167,6 +176,7 @@ class SecureDocRAG:
             if not self._verify_authorization(authorization, current_time):
                 raise PermissionError("retrieval authorization is invalid, expired, or not trusted")
             tenant_id = authorization.tenant_id
+            principal_id = authorization.principal_id
             allowed_sensitivities = authorization.allowed_sensitivities
         if not allowed_sensitivities:
             return []
@@ -175,6 +185,9 @@ class SecureDocRAG:
         hits: list[RetrievalHit] = []
         for chunk in self._chunks:
             if chunk.tenant_id != tenant_id or chunk.sensitivity not in allowed_sensitivities:
+                continue
+            # Unowned chunks are tenant-shared legacy records; explicit owner IDs enforce principal isolation.
+            if chunk.owner_id is not None and chunk.owner_id != principal_id and principal_id not in chunk.allowed_readers:
                 continue
             c = tokens(chunk.text)
             overlap = len(q & c)
