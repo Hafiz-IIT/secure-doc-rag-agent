@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from collections.abc import Callable
 import hashlib
 import hmac
 import json
@@ -111,12 +112,15 @@ class RetrievalHit:
 
 
 class SecureDocRAG:
-    def __init__(self, *, authorization_verification_key: bytes | None = None):
+    def __init__(self, *, authorization_verification_key: bytes | None = None, clock: Callable[[], float] | None = None):
         if authorization_verification_key is not None and (
             not isinstance(authorization_verification_key, bytes) or len(authorization_verification_key) < 32
         ):
             raise ValueError("authorization_verification_key must contain at least 32 bytes")
+        if clock is not None and not callable(clock):
+            raise TypeError("clock must be callable")
         self._authorization_key = authorization_verification_key
+        self._clock = clock or time.time
         self._chunks: list[Chunk] = []
 
     def _verify_authorization(self, authorization: RetrievalAuthorization, now: float) -> bool:
@@ -149,13 +153,12 @@ class SecureDocRAG:
         *,
         authorization: RetrievalAuthorization | None = None,
         top_k: int = 3,
-        now: float | None = None,
     ) -> list[RetrievalHit]:
         _require_text(query, "query")
         self._validate_positive_int(top_k, "top_k")
-        current_time = time.time() if now is None else float(now)
-        if not math.isfinite(current_time):
-            raise ValueError("now must be finite")
+        current_time = self._clock()
+        if isinstance(current_time, bool) or not isinstance(current_time, (int, float)) or not math.isfinite(current_time):
+            raise RuntimeError("trusted clock must return a finite numeric timestamp")
         if authorization is None:
             tenant_id = "default"
             allowed_sensitivities = ("normal",)
@@ -189,10 +192,9 @@ class SecureDocRAG:
         min_hits: int = 1,
         authorization: RetrievalAuthorization | None = None,
         top_k: int = 3,
-        now: float | None = None,
     ) -> dict:
         self._validate_positive_int(min_hits, "min_hits")
-        hits = self.retrieve(query, authorization=authorization, top_k=top_k, now=now)
+        hits = self.retrieve(query, authorization=authorization, top_k=top_k)
         return {
             "query": query,
             "sufficient_evidence": len(hits) >= min_hits,
