@@ -36,9 +36,28 @@ def extractive_draft(
         return GroundedDraft(None, (), False)
 
     sources = packet["sources"]
-    citations = tuple(
-        f'{source["source"]}#{source["chunk_id"]}'
-        for source in sources
-    )
-    answer = " ".join(source["text"].strip() for source in sources)
-    return GroundedDraft(answer, citations, True)
+    if not isinstance(sources, list):
+        raise ValueError("evidence packet sources must be a list")
+    # Keep the first occurrence of each source/chunk pair. Duplicate retrieval
+    # hits must not inflate citation counts or repeat the same passage.
+    seen: set[str] = set()
+    citations: list[str] = []
+    passages: list[str] = []
+    for source in sources:
+        if not isinstance(source, dict):
+            raise ValueError("each evidence source must be a mapping")
+        source_name = source.get("source")
+        chunk_id = source.get("chunk_id")
+        text = source.get("text")
+        if not all(isinstance(value, str) and value.strip() for value in (source_name, chunk_id, text)):
+            continue
+        citation = f"{source_name.strip()}#{chunk_id.strip()}"
+        if citation in seen:
+            continue
+        seen.add(citation)
+        citations.append(citation)
+        passages.append(text.strip())
+    if len(passages) < min_hits:
+        return GroundedDraft(None, (), False)
+    answer = " ".join(passages)
+    return GroundedDraft(answer, tuple(citations), True)
