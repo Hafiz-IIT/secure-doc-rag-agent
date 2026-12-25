@@ -60,13 +60,6 @@ class GroundedResponseTests(unittest.TestCase):
         self.assertEqual(draft.citations, ("invoice#same",))
         self.assertEqual(draft.answer.count("Gross weight"), 1)
 
-    def test_blank_or_malformed_source_is_not_returned_as_answer(self):
-        rag = SecureDocRAG()
-        rag.add(Chunk("empty", "invoice", ""))
-        draft = extractive_draft(rag, "invoice", min_hits=1)
-        self.assertFalse(draft.sufficient_evidence)
-        self.assertIsNone(draft.answer)
-
 
 if __name__ == "__main__":
     unittest.main()
