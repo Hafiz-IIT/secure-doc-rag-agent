@@ -4,6 +4,38 @@ from secure_doc_rag_agent import Chunk, RetrievalAuthority, RetrievalAuthorizati
 
 
 class SecureDocRAGTests(unittest.TestCase):
+    def test_hybrid_retrieval_finds_semantic_match_without_token_overlap(self):
+        class FakeEmbeddings:
+            def embed(self, text):
+                lowered = text.casefold()
+                if "weight of shipment" in lowered or "cargo mass" in lowered:
+                    return (1.0, 0.0)
+                return (0.0, 1.0)
+
+        rag = SecureDocRAG(embedding_provider=FakeEmbeddings())
+        rag.add(Chunk("semantic", "packing-list", "cargo mass is 1200 kilograms"))
+        rag.add(Chunk("other", "weather-note", "forecast is sunny"))
+        hits = rag.retrieve("weight of shipment")
+        self.assertEqual(hits[0].chunk.chunk_id, "semantic")
+        self.assertGreater(hits[0].score, hits[1].score)
+
+    def test_embedding_dimension_mismatch_is_rejected(self):
+        class ChangingDimensions:
+            def embed(self, text):
+                return (1.0, 0.0) if text == "first" else (1.0, 0.0, 0.0)
+
+        rag = SecureDocRAG(embedding_provider=ChangingDimensions())
+        rag.add(Chunk("first", "one", "first"))
+        with self.assertRaisesRegex(ValueError, "dimension changed"):
+            rag.add(Chunk("second", "two", "second"))
+
+    def test_embedding_provider_and_lexical_weight_are_validated(self):
+        with self.assertRaisesRegex(ValueError, "embedding_provider"):
+            SecureDocRAG(embedding_provider=object())
+        for weight in (-0.1, 1.1, float("nan"), True):
+            with self.subTest(weight=weight), self.assertRaisesRegex(ValueError, "lexical_weight"):
+                SecureDocRAG(lexical_weight=weight)
+
     def test_retrieval_preserves_source(self):
         rag = SecureDocRAG()
         rag.add(Chunk("a", "invoice", "gross weight 1200 kg"))
