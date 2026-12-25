@@ -119,13 +119,53 @@ class RetrievalHit:
 
 
 class SecureDocRAG:
-    def __init__(self, *, authorization_verification_key: bytes | None = None):
+    def __init__(
+        self,
+        *,
+        authorization_verification_key: bytes | None = None,
+        embedding_provider=None,
+        lexical_weight: float = 0.35,
+    ):
         if authorization_verification_key is not None and (
             not isinstance(authorization_verification_key, bytes) or len(authorization_verification_key) < 32
         ):
             raise ValueError("authorization_verification_key must contain at least 32 bytes")
+        if embedding_provider is not None and not callable(getattr(embedding_provider, "embed", None)):
+            raise ValueError("embedding_provider must expose embed(text)")
+        if isinstance(lexical_weight, bool) or not isinstance(lexical_weight, (int, float)) or not math.isfinite(lexical_weight) or not 0.0 <= lexical_weight <= 1.0:
+            raise ValueError("lexical_weight must be finite and between 0 and 1")
         self._authorization_key = authorization_verification_key
+        self._embedding_provider = embedding_provider
+        self._lexical_weight = float(lexical_weight)
+        self._embedding_dimension: int | None = None
+        self._embeddings: dict[tuple[str, str], tuple[float, ...]] = {}
         self._chunks: list[Chunk] = []
+
+    def _embed(self, text: str) -> tuple[float, ...]:
+        vector = self._embedding_provider.embed(text)
+        if not isinstance(vector, (list, tuple)) or not vector:
+            raise ValueError("embedding provider must return a non-empty vector")
+        clean = []
+        for value in vector:
+            if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
+                raise ValueError("embedding vector must contain finite numeric values")
+            clean.append(float(value))
+        if sum(value * value for value in clean) <= 0:
+            raise ValueError("embedding vector must have non-zero norm")
+        if self._embedding_dimension is not None and len(clean) != self._embedding_dimension:
+            raise ValueError("embedding dimension changed within one retrieval index")
+        self._embedding_dimension = len(clean)
+        return tuple(clean)
+
+    @staticmethod
+    def _cosine_similarity(left: tuple[float, ...], right: tuple[float, ...]) -> float:
+        if len(left) != len(right):
+            raise ValueError("embedding dimensions do not match")
+        left_norm = math.sqrt(sum(value * value for value in left))
+        right_norm = math.sqrt(sum(value * value for value in right))
+        if left_norm <= 0 or right_norm <= 0:
+            raise ValueError("embedding vectors must have non-zero norm")
+        return max(-1.0, min(1.0, sum(a * b for a, b in zip(left, right)) / (left_norm * right_norm)))
 
     def _verify_authorization(self, authorization: RetrievalAuthorization, now: float) -> bool:
         if self._authorization_key is None or authorization.expires_at <= now:
@@ -144,7 +184,10 @@ class SecureDocRAG:
             raise TypeError("chunk must be a Chunk instance")
         if any(existing.chunk_id == chunk.chunk_id and existing.tenant_id == chunk.tenant_id for existing in self._chunks):
             raise ValueError(f"duplicate chunk_id within tenant: {chunk.chunk_id}")
+        vector = self._embed(chunk.text) if self._embedding_provider is not None else None
         self._chunks.append(chunk)
+        if vector is not None:
+            self._embeddings[(chunk.tenant_id, chunk.chunk_id)] = vector
 
     @staticmethod
     def _validate_positive_int(value: int, field: str) -> None:
@@ -182,6 +225,7 @@ class SecureDocRAG:
             return []
 
         q = tokens(query)
+        query_vector = self._embed(query) if self._embedding_provider is not None else None
         hits: list[RetrievalHit] = []
         for chunk in self._chunks:
             if chunk.tenant_id != tenant_id or chunk.sensitivity not in allowed_sensitivities:
@@ -191,9 +235,15 @@ class SecureDocRAG:
                 continue
             c = tokens(chunk.text)
             overlap = len(q & c)
-            if overlap == 0:
-                continue
-            score = overlap / max(1, len(q))
+            lexical_score = overlap / max(1, len(q))
+            if query_vector is None:
+                if overlap == 0:
+                    continue
+                score = lexical_score
+            else:
+                chunk_vector = self._embeddings[(chunk.tenant_id, chunk.chunk_id)]
+                semantic_score = (self._cosine_similarity(query_vector, chunk_vector) + 1.0) / 2.0
+                score = self._lexical_weight * lexical_score + (1.0 - self._lexical_weight) * semantic_score
             hits.append(RetrievalHit(chunk, score))
         return sorted(hits, key=lambda hit: (-hit.score, hit.chunk.chunk_id))[:top_k]
 
