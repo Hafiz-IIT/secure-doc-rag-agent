@@ -53,6 +53,20 @@ class GroundedResponseTests(unittest.TestCase):
             with self.subTest(min_hits=invalid), self.assertRaisesRegex(ValueError, "min_hits"):
                 extractive_draft(SecureDocRAG(), "query", min_hits=invalid)
 
+    def test_retrieval_does_not_repeat_duplicate_citations(self):
+        rag = SecureDocRAG()
+        rag.add(Chunk("same", "invoice", "Gross weight is 1200 kg."))
+        draft = extractive_draft(rag, "gross weight", min_hits=1, max_snippets=3)
+        self.assertEqual(draft.citations, ("invoice#same",))
+        self.assertEqual(draft.answer.count("Gross weight"), 1)
+
+    def test_blank_or_malformed_source_is_not_returned_as_answer(self):
+        rag = SecureDocRAG()
+        rag.add(Chunk("empty", "invoice", ""))
+        draft = extractive_draft(rag, "invoice", min_hits=1)
+        self.assertFalse(draft.sufficient_evidence)
+        self.assertIsNone(draft.answer)
+
 
 if __name__ == "__main__":
     unittest.main()
