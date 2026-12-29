@@ -481,6 +481,46 @@
       "sensitivity": "normal",
       "provenance": "redacted-real-source-derived",
       "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd014-mixed-packages",
+      "source": "rwd-exim-014/invoice-packing-and-truck-receipt",
+      "text": "Case RWD-EXIM-014 invoice VE/004/2026-27 contains 3,700 wheat-bran bags: 1,000 bags × 50 kg and 2,700 bags × 37 kg, totaling 149,900 kg net and 150,270 kg gross. Invoice, packing list and truck receipt 227417 agree. The receipt is marked NON-NEGOTIABLE COPY and FREIGHT PREPAID.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd014-lc-amendment",
+      "source": "rwd-exim-014/original-MT700-and-revised-PI",
+      "text": "For case RWD-EXIM-014, the original MT700 and ACK show USD 152,500 and 500,000 kg. The revised proforma invoice VE/P/003/26-27/R dated 10-Oct-2026 shows USD 160,125 and 525,000 kg. The email and invoice refer to Amendment 01 dated 11-Oct-2026, but the MT707 amendment itself is not attached. The implied increase is USD 7,625 and 25,000 kg; verify against the actual amendment.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd014-dgft-expiry",
+      "source": "rwd-exim-014/invoice-and-DGFT-authorization",
+      "text": "Invoice VE/004/2026-27 dated 12-Oct-2026 claims DGFT authorization 0151031868 is valid to 25-Mar-2027. The separately attached DGFT authorization dated 25-Mar-2026 states export validity through 25-Sep-2026, six months. No renewal/extension document was found in the targeted Gmail search. The authorization PDF displays 'Signature Not Verified'; UDINXEXL00640498AM26 was not independently verified.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd014-authorization-ledger",
+      "source": "rwd-exim-014/export-authorization-quantity-ledger",
+      "text": "For case RWD-EXIM-014, the invoice states total authorization quantity 1,000.000 MT, used 624.968 MT and balance 375.032 MT. These three values reconcile arithmetically; the separate validity issue remains unresolved.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd014-packet-scope",
+      "source": "rwd-exim-014/email-and-LC-document-list",
+      "text": "The 12-Oct-2026 email for case RWD-EXIM-014 describes a customs-clearance packet. The inspected set does not include MT707 Amendment 01, certificate of origin, insurance advice, phytosanitary, radiation, health and fumigation certificates, customs-passed export/import records, or packing/truck-operator/bag-marking certificates. These are not observed in this email packet; their absence from the wider transaction is not established.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
     }
   ]
 }
