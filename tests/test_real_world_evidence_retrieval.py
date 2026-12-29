@@ -119,6 +119,27 @@ class RealWorldEvidenceRetrievalTests(unittest.TestCase):
         self.assertIn("DRAFT", origin.answer)
         self.assertIn("final issued certificate was not observed", origin.answer)
 
+    def test_2026_vama_mixed_package_sizes_reconcile(self):
+        draft = extractive_draft(self.rag, "Vama invoice 004 1000 bags 50 kg 2700 bags 37 kg 149900 kg", min_hits=1)
+        self.assertTrue(draft.sufficient_evidence)
+        self.assertIn("1,000 bags × 50 kg", draft.answer)
+        self.assertIn("2,700 bags × 37 kg", draft.answer)
+        self.assertIn("150,270 kg gross", draft.answer)
+
+    def test_2026_vama_MT707_amendment_missing(self):
+        draft = extractive_draft(self.rag, "original LC 152500 revised PI 160125 amendment 01 MT707 missing", min_hits=1)
+        self.assertTrue(draft.sufficient_evidence)
+        self.assertIn("152,500", draft.answer)
+        self.assertIn("160,125", draft.answer)
+        self.assertIn("MT707 amendment itself is not attached", draft.answer)
+
+    def test_2026_vama_DGFT_authorization_expired_before_invoice(self):
+        draft = extractive_draft(self.rag, "DGFT 0151031868 validity 25 September 2026 invoice 12 October 2026 claimed March 2027", min_hits=1)
+        self.assertTrue(draft.sufficient_evidence)
+        self.assertIn("25-Sep-2026", draft.answer)
+        self.assertIn("12-Oct-2026", draft.answer)
+        self.assertIn("No renewal/extension document", draft.answer)
+
     def test_2026_ayaz_invoice003_authorization_sequence_is_scoped(self):
         draft = extractive_draft(self.rag, "invoice 003 used quantity 416.050 previous invoice 002 334.150 shipment 82.000", min_hits=1)
         self.assertTrue(draft.sufficient_evidence)
