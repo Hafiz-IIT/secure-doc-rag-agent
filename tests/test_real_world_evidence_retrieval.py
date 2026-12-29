@@ -130,6 +130,31 @@ class RealWorldEvidenceRetrievalTests(unittest.TestCase):
         self.assertTrue(draft.sufficient_evidence)
         self.assertIn("inconsistent with the current", draft.answer)
 
+    def test_2024_ayaz_invoice120_workbook_lc_reference_conflict(self):
+        draft = extractive_draft(self.rag, "invoice 120 LC 012204 LC worksheet 012162", min_hits=1)
+        self.assertTrue(draft.sufficient_evidence)
+        self.assertIn("012204", draft.answer)
+        self.assertIn("012162", draft.answer)
+        self.assertIn("No bank-issued MT700", draft.answer)
+
+    def test_2024_ayaz_invoice120_truck_receipt_tab_is_stale(self):
+        draft = extractive_draft(self.rag, "invoice 120 truck receipt tab old PI 2023 LC 010632", min_hits=1)
+        self.assertTrue(draft.sufficient_evidence)
+        self.assertIn("010632", draft.answer)
+        self.assertIn("blank non-negotiable receipt form", draft.answer)
+
+    def test_2024_ayaz_invoice120_certificate_tabs_are_unsigned(self):
+        draft = extractive_draft(self.rag, "invoice 120 PHYTO HEALTH RADIATION FUMIGATION unsigned tabs LC 012162", min_hits=1)
+        self.assertTrue(draft.sufficient_evidence)
+        self.assertIn("no visible issuer identity", draft.answer)
+        self.assertIn("no measured result", draft.answer)
+
+    def test_2024_ayaz_invoice115_authorization_progression_exactly_matches(self):
+        draft = extractive_draft(self.rag, "invoice 115 used 2872.602 invoice 120 used 2955.445 82.843 MT", min_hits=1)
+        self.assertTrue(draft.sufficient_evidence)
+        self.assertIn("exactly 82.843 MT", draft.answer)
+        self.assertIn("equal to invoice 115 shipment quantity", draft.answer)
+
     def test_2025_ayaz_fin799_correction_deletes_erroneous_field45a_date(self):
         draft = extractive_draft(self.rag, "LC 086325012036 FIN799 correction delete DATE 22/11/2025 field 45A", min_hits=1)
         self.assertTrue(draft.sufficient_evidence)
