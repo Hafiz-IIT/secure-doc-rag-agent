@@ -241,6 +241,46 @@
       "sensitivity": "normal",
       "provenance": "redacted-real-source-derived",
       "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd007-lot02",
+      "source": "rwd-exim-007/invoice-02-and-import-BOE",
+      "text": "For case RWD-EXIM-007 invoice lot 02, 42 bales and 16,800 food-grade jute bags have transformed net weight 6,972 kg, gross weight 7,224 kg and invoice value 1,797.60 USD. The truck challan, SAFTA certificate, Bangladesh export entry and Indian Bill of Entry match the invoice identity, package count and weights.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd007-lot03",
+      "source": "rwd-exim-007/invoice-03-and-import-BOE",
+      "text": "For case RWD-EXIM-007 invoice lot 03, 42 bales and 16,800 food-grade jute bags have transformed net weight 6,972 kg, gross weight 7,224 kg and invoice value 1,797.60 USD. The separate truck challan, SAFTA certificate, Bangladesh export entry and Indian Bill of Entry match the invoice identity, package count and weights.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd007-oil-tests",
+      "source": "rwd-exim-007/government-jute-lab-oil-tests",
+      "text": "The Government of Bangladesh Department of Jute (Inspection), Jute Goods Testing Laboratory, reports oil content on a dry-weight basis of 1.92 percent for invoice lot 02 and 1.86 percent for invoice lot 03. The reviewed invoice and test reports state no acceptance threshold, so the figures are reported without pass/fail classification.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd007-tariff-crosswalk",
+      "source": "rwd-exim-007/tariff-code-crosswalk",
+      "text": "For case RWD-EXIM-007 the invoice uses HS 6305.10.00, the SAFTA certificate uses 63051000, and the Indian Bill of Entry records CTH 63051040. This code-granularity difference requires a customs tariff subheading review; the documents alone do not establish misclassification.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd007-customs-completion",
+      "source": "rwd-exim-007/indian-customs-assessment",
+      "text": "Indian Bills of Entry IN-BOE-200048 and IN-BOE-200049 are present for the two jute import lots and contain assessment and duty calculations. Payment receipts and final out-of-charge status were not fully reconciled from the extracted pages.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
     }
   ]
 }
