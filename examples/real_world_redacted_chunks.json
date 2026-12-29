@@ -765,7 +765,7 @@
     {
       "chunk_id": "rwd024-packing-candidates",
       "source": "rwd-exim-024/packing-list-OCR",
-      "text": "For case RWD-EXIM-024, OCR of the packing list appears to differ from the invoice and MT700 on one LC-reference digit and one buyer BIN digit group. These are OCR candidate conflicts only and require visual adjudication; they must not be treated as confirmed document defects.",
+      "text": "Visual review of the case RWD-EXIM-024 packing list confirms its LC reference and buyer BIN match the invoice and MT700. OCR had produced false candidate mismatches; do not report them as document defects.",
       "sensitivity": "normal",
       "provenance": "redacted-real-source-derived",
       "tenant_id": "default"
@@ -773,7 +773,15 @@
     {
       "chunk_id": "rwd024-lc-completeness",
       "source": "rwd-exim-024/MT700-and-customs-packet",
-      "text": "The MT700 for case RWD-EXIM-024 requires a certificate of origin, insurance shipment advice, phytosanitary, radiation, health and fumigation certificates, IBA-approved truck operator evidence, package-marking certificates and customs evidence. These were not observed in the retrieved customs-clearance packet; this does not prove they are absent elsewhere.",
+      "text": "The MT700 for case RWD-EXIM-024 requires a certificate of origin, insurance shipment advice, phytosanitary, radiation, health and fumigation certificates, IBA-approved truck operator evidence, package-marking certificates and customs evidence. These were not observed in the retrieved customs-clearance packet; this does not prove they are absent elsewhere. The attached truck receipt is visibly marked NON-NEGOTIABLE COPY, so it does not establish presentation of the full clean receipt set required by the credit.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd024-truck-receipt-form",
+      "source": "rwd-exim-024/truck-receipt-227409",
+      "text": "The visually inspected truck receipt 227409 for case RWD-EXIM-024 matches shipment identity and key weights, includes issuing-bank order and applicant details, but is marked NON-NEGOTIABLE COPY. The MT700 requires a full set of clean truck receipts drawn or endorsed to the issuing bank; this copy does not establish that the required full set was presented.",
       "sensitivity": "normal",
       "provenance": "redacted-real-source-derived",
       "tenant_id": "default"
