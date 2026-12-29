@@ -1,0 +1,118 @@
+{
+  "schema_version": "1.0",
+  "description": "Transformed, redacted real-source-derived evidence chunks for retrieval tests. No original commercial PDFs, identifiers or raw OCR are included.",
+  "chunks": [
+    {
+      "chunk_id": "rwd001-receipt",
+      "source": "rwd-exim-001/truck-receipt",
+      "text": "The inspected truck receipt copy for case RWD-EXIM-001 is marked NON-NEGOTIABLE COPY. The documentary credit requires an original receipt drawn or endorsed to the order of the issuing bank.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "demo"
+    },
+    {
+      "chunk_id": "rwd002-ledger",
+      "source": "rwd-exim-002/invoices-and-authorization",
+      "text": "The two transformed partial shipments in case RWD-EXIM-002 total 104.2 metric tonnes, matching the cumulative used quantity on the export authorization. The remaining transformed balance is 395.8 metric tonnes.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "demo"
+    },
+    {
+      "chunk_id": "rwd002-receipt",
+      "source": "rwd-exim-002/truck-receipt",
+      "text": "The inspected truck receipt copy for case RWD-EXIM-002 is marked NON-NEGOTIABLE COPY, while the documentary credit requires an original to the order of the bank.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "demo"
+    },
+    {
+      "chunk_id": "rwd003-lc-radiation",
+      "source": "rwd-exim-003/documentary-credit",
+      "text": "The documentary credit for case RWD-EXIM-003 requires the radiation result to be strictly less than 50 Bq/kg.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "demo"
+    },
+    {
+      "chunk_id": "rwd003-radiation",
+      "source": "rwd-exim-003/radiation-certificate",
+      "text": "The radiation certificate for case RWD-EXIM-003 states not above 50 Bq/kg and does not disclose the actual measured value. This wording does not prove a result strictly less than 50 Bq/kg.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "demo"
+    },
+    {
+      "chunk_id": "rwd003-issuer",
+      "source": "rwd-exim-003/certificate-set",
+      "text": "The phytosanitary, radiation and health certificates for case RWD-EXIM-003 share one surveyor and loss-assessor issuer. They are not three independent confirmations; the issuer's competent-authority status requires verification.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "demo"
+    },
+    {
+      "chunk_id": "rwd003-authorization",
+      "source": "rwd-exim-003/export-authorization",
+      "text": "The authorization copy for case RWD-EXIM-003 states six months validity from 7 September 2025 ending 7 March 2026. The invoice dated 27 August 2026 states validity through 7 September 2026. The attached buyer amendment adds a buyer but does not show an expiry extension. A QR code decodes to the official DGFT UDIN download endpoint, but the electronic original has not yet been retrieved and compared.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "demo"
+    },
+    {
+      "chunk_id": "rwd003-receipt",
+      "source": "rwd-exim-003/truck-receipt",
+      "text": "The inspected truck receipt copy for case RWD-EXIM-003 is marked NON-NEGOTIABLE COPY, although the credit requires a full set of clean truck receipts drawn or endorsed to the issuing bank.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "demo"
+    },
+    {
+      "chunk_id": "rwd004-invoice-lc",
+      "source": "rwd-exim-004/invoice-and-packing-sheets",
+      "text": "The transformed invoice sheet and the current exporter's packing-list sheet for case RWD-EXIM-004 reference LC-B for shipment invoice 120.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "demo"
+    },
+    {
+      "chunk_id": "rwd004-workbook-lc",
+      "source": "rwd-exim-004/workbook-LC-tab",
+      "text": "The workbook LC tab for case RWD-EXIM-004 references LC-A for the same shipment invoice 120. The actual bank-issued LC-B document was not attached, so the authoritative credit reference cannot be decided from this packet alone.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "demo"
+    },
+    {
+      "chunk_id": "rwd004-support-sheets",
+      "source": "rwd-exim-004/workbook-support-sheets",
+      "text": "The T.R.1, TRUCK_RECEIPT, PHYTO, HEALTH, RADIATION and FUMIGATION worksheets reference LC-A. The T.R.1 sheet contains #REF! errors in total net and gross weight cells.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "demo"
+    },
+    {
+      "chunk_id": "rwd004-duplicate-packing",
+      "source": "rwd-exim-004/duplicate-packing-list-tab",
+      "text": "A second packing-list worksheet in the case RWD-EXIM-004 workbook identifies a different exporter entity while reusing the same invoice reference and LC-A.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "demo"
+    },
+    {
+      "chunk_id": "rwd004-truck",
+      "source": "rwd-exim-004/truck-receipt-docx",
+      "text": "The separate truck-receipt DOCX for case RWD-EXIM-004 references LC-B and is visibly marked NON-NEGOTIABLE COPY.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "demo"
+    },
+    {
+      "chunk_id": "no-physical-scan",
+      "source": "real-world-intake/coverage",
+      "text": "No physical cargo scanner capture is included in these documentary packets. Agreement between an invoice, packing list and truck receipt is not physical cargo verification.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "demo"
+    }
+  ]
+}
