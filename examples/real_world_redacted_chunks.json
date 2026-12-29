@@ -1121,6 +1121,14 @@
       "sensitivity": "normal",
       "provenance": "redacted-real-source-derived",
       "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd057-lc0674-five-invoices-email014-mismatch",
+      "source": "rwd-exim-057/2025-04-lc0674-invoices012-018",
+      "text": "RWD-EXIM-057: Bank-issued MT700 LC 086325010674 and PI /4 specify 500,000 kg/USD 162,500 at FCA goods USD 0.320/kg plus freight USD 0.005/kg, with ±10% tolerance. Invoices 012 (174,048 kg/USD 56,565.60), 013 (96,052 kg/USD 31,216.90), 014 (96,052 kg/USD 31,216.90), 017 (75,036 kg/USD 24,386.70) and 018 (102,000 kg/USD 33,150) total 543,188 kg/USD 176,536.10, within +10% ceilings 550,000 kg/USD 178,750. Invoice 014 email introduction says Inv.013 but subject and invoice reference say 014; verify signed invoice and truck receipt. Final drawing ledger required.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
     }
   ]
 }
