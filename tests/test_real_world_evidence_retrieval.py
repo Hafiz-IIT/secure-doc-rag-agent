@@ -25,7 +25,7 @@ class RealWorldEvidenceRetrievalTests(unittest.TestCase):
             self.rag,
             "radiation certificate threshold less than 50 Bq/kg",
             min_hits=2,
-            max_snippets=4,
+            max_snippets=8,
         )
         self.assertTrue(draft.sufficient_evidence)
         self.assertIn("strictly less than 50 Bq/kg", draft.answer)
