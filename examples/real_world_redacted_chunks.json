@@ -1017,6 +1017,14 @@
       "sensitivity": "normal",
       "provenance": "redacted-real-source-derived",
       "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd044-three-invoice-lc0305-reconciliation",
+      "source": "rwd-exim-044/2024-08-lc0305-partial-shipments",
+      "text": "RWD-EXIM-044: Bank-issued MT700 LC 093124010305 and PI /3 specify 300,000 kg/USD 90,000 at USD 0.295/kg goods plus USD 0.005/kg freight. Invoices 061 (69,042 kg/USD 20,712.60), 062 (75,000 kg/USD 22,500) and 063 (75,000 kg/USD 22,500) total 219,042 kg/USD 65,712.60, leaving 80,958 kg/USD 24,287.40. Values reconcile. Email manifests show core invoice/packing/truck/LC/PI docs; additional MT700-required certificates may be supplied separately. No final bank presentation or customs release asserted.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
     }
   ]
 }
