@@ -1001,6 +1001,14 @@
       "sensitivity": "normal",
       "provenance": "redacted-real-source-derived",
       "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd031-fieo-certificate-signature-verification",
+      "source": "rwd-exim-031/2026-05-followup-fieo-coo",
+      "text": "RWD-EXIM-031 follow-up FIEO Certificate of Origin reference FIEO/2026/016/0317177A/00024523 dated 18-May-2026 identifies invoice MEC/002/2026-27, 1,760 bags, 86,240 kg net and 86,416 kg gross, and cites the LC/amendment, import permit, insurance cover note and addendum. The PDF viewer shows 'Signature Not Verified' beside a QR code and authority stamp. QR/digital-signature validation was not performed; do not infer invalidity from the viewer label alone.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
     }
   ]
 }
