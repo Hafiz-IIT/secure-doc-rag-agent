@@ -1137,6 +1137,14 @@
       "sensitivity": "normal",
       "provenance": "redacted-real-source-derived",
       "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd059-lc11048-two-leo-near-exact",
+      "source": "rwd-exim-059/2023-11-lc11048-invoices015-016",
+      "text": "RWD-EXIM-059: Bank-issued LC 087323011048 and PI NAPL/FL/23/2023-24/1 specify 300,000 kg/USD 93,000 at USD 0.300/kg goods plus USD 0.010/kg freight. Invoice 015 final LEO SB 5603647 reports 149,650 kg/USD 45,453.50; invoice 016 SB 5779538 reports 149,850 kg/USD 46,453.50 and its invoice/packing list/LEO align. Combined 299,500 kg/USD 91,907 leaves 500 kg/USD 1,093. Invoice015 signed commercial invoice goods/freight split not in inspected packet; do not infer. DGFT rate-adjustment approval and bank negotiation not available.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
     }
   ]
 }
