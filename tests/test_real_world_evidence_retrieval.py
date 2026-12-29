@@ -74,6 +74,30 @@ class RealWorldEvidenceRetrievalTests(unittest.TestCase):
         self.assertIsNone(draft.answer)
         self.assertEqual(draft.citations, ())
 
+    def test_2022_radiation_threshold_retrieves_both_sides(self):
+        draft = extractive_draft(
+            self.rag,
+            "2022 radiation certificate strict less than 50 Bq/kg",
+            min_hits=2,
+            max_snippets=4,
+        )
+        self.assertTrue(draft.sufficient_evidence)
+        self.assertIn("strictly less than 50 Bq/kg", draft.answer)
+        self.assertIn("not above 50 Bq/kg", draft.answer)
+
+    def test_2022_shared_issuer_and_missing_original_are_explicit(self):
+        issuer = extractive_draft(self.rag, "health phytosanitary radiation same issuer", min_hits=1)
+        self.assertTrue(issuer.sufficient_evidence)
+        self.assertIn("one correlated issuer cluster", issuer.answer)
+        receipt = extractive_draft(self.rag, "original truck receipt plus three non-negotiable copies", min_hits=1)
+        self.assertTrue(receipt.sufficient_evidence)
+        self.assertIn("original is not present", receipt.answer)
+
+    def test_2022_customs_leo_is_not_claimed_cryptographically_verified(self):
+        draft = extractive_draft(self.rag, "customs LEO official digital signature", min_hits=1)
+        self.assertTrue(draft.sufficient_evidence)
+        self.assertIn("not independently verified", draft.answer)
+
 
 if __name__ == "__main__":
     unittest.main()
