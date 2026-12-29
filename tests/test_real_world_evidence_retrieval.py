@@ -368,6 +368,14 @@ class RealWorldEvidenceRetrievalTests(unittest.TestCase):
         self.assertIn("NON-NEGOTIABLE COPY", draft.answer)
         self.assertIn("does not establish", draft.answer)
 
+
+    def test_2026_vama_authorization_progression_and_prior_gap_are_retrievable(self):
+        draft = extractive_draft(self.rag, "RWD-EXIM-024 authorization usage invoice 003 invoice 004 9.9999 MT", min_hits=1)
+        self.assertTrue(draft.sufficient_evidence)
+        self.assertIn("62.4968 MT", draft.answer)
+        self.assertIn("9.9999 MT", draft.answer)
+        self.assertIn("has not been located", draft.answer)
+
     def test_2026_vama_missing_packet_documents_are_not_global_absence(self):
         draft = extractive_draft(self.rag, "RWD-EXIM-024 MT700 certificate of origin insurance shipment advice phytosanitary radiation health fumigation", min_hits=1)
         self.assertTrue(draft.sufficient_evidence)
