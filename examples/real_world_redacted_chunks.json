@@ -8,7 +8,7 @@
       "text": "The inspected truck receipt copy for case RWD-EXIM-001 is marked NON-NEGOTIABLE COPY. The documentary credit requires an original receipt drawn or endorsed to the order of the issuing bank.",
       "sensitivity": "normal",
       "provenance": "redacted-real-source-derived",
-      "tenant_id": "demo"
+      "tenant_id": "default"
     },
     {
       "chunk_id": "rwd002-ledger",
@@ -16,7 +16,7 @@
       "text": "The two transformed partial shipments in case RWD-EXIM-002 total 104.2 metric tonnes, matching the cumulative used quantity on the export authorization. The remaining transformed balance is 395.8 metric tonnes.",
       "sensitivity": "normal",
       "provenance": "redacted-real-source-derived",
-      "tenant_id": "demo"
+      "tenant_id": "default"
     },
     {
       "chunk_id": "rwd002-receipt",
@@ -24,7 +24,7 @@
       "text": "The inspected truck receipt copy for case RWD-EXIM-002 is marked NON-NEGOTIABLE COPY, while the documentary credit requires an original to the order of the bank.",
       "sensitivity": "normal",
       "provenance": "redacted-real-source-derived",
-      "tenant_id": "demo"
+      "tenant_id": "default"
     },
     {
       "chunk_id": "rwd003-lc-radiation",
@@ -32,7 +32,7 @@
       "text": "The documentary credit for case RWD-EXIM-003 requires the radiation result to be strictly less than 50 Bq/kg.",
       "sensitivity": "normal",
       "provenance": "redacted-real-source-derived",
-      "tenant_id": "demo"
+      "tenant_id": "default"
     },
     {
       "chunk_id": "rwd003-radiation",
@@ -40,7 +40,7 @@
       "text": "The radiation certificate for case RWD-EXIM-003 states not above 50 Bq/kg and does not disclose the actual measured value. This wording does not prove a result strictly less than 50 Bq/kg.",
       "sensitivity": "normal",
       "provenance": "redacted-real-source-derived",
-      "tenant_id": "demo"
+      "tenant_id": "default"
     },
     {
       "chunk_id": "rwd003-issuer",
@@ -48,7 +48,7 @@
       "text": "The phytosanitary, radiation and health certificates for case RWD-EXIM-003 share one surveyor and loss-assessor issuer. They are not three independent confirmations; the issuer's competent-authority status requires verification.",
       "sensitivity": "normal",
       "provenance": "redacted-real-source-derived",
-      "tenant_id": "demo"
+      "tenant_id": "default"
     },
     {
       "chunk_id": "rwd003-authorization",
@@ -56,7 +56,7 @@
       "text": "The authorization copy for case RWD-EXIM-003 states six months validity from 7 September 2025 ending 7 March 2026. The invoice dated 27 August 2026 states validity through 7 September 2026. The attached buyer amendment adds a buyer but does not show an expiry extension. A QR code decodes to the official DGFT UDIN download endpoint, but the electronic original has not yet been retrieved and compared.",
       "sensitivity": "normal",
       "provenance": "redacted-real-source-derived",
-      "tenant_id": "demo"
+      "tenant_id": "default"
     },
     {
       "chunk_id": "rwd003-receipt",
@@ -64,7 +64,7 @@
       "text": "The inspected truck receipt copy for case RWD-EXIM-003 is marked NON-NEGOTIABLE COPY, although the credit requires a full set of clean truck receipts drawn or endorsed to the issuing bank.",
       "sensitivity": "normal",
       "provenance": "redacted-real-source-derived",
-      "tenant_id": "demo"
+      "tenant_id": "default"
     },
     {
       "chunk_id": "rwd004-invoice-lc",
@@ -72,7 +72,7 @@
       "text": "The transformed invoice sheet and the current exporter's packing-list sheet for case RWD-EXIM-004 reference LC-B for shipment invoice 120.",
       "sensitivity": "normal",
       "provenance": "redacted-real-source-derived",
-      "tenant_id": "demo"
+      "tenant_id": "default"
     },
     {
       "chunk_id": "rwd004-workbook-lc",
@@ -80,7 +80,7 @@
       "text": "The workbook LC tab for case RWD-EXIM-004 references LC-A for the same shipment invoice 120. The actual bank-issued LC-B document was not attached, so the authoritative credit reference cannot be decided from this packet alone.",
       "sensitivity": "normal",
       "provenance": "redacted-real-source-derived",
-      "tenant_id": "demo"
+      "tenant_id": "default"
     },
     {
       "chunk_id": "rwd004-support-sheets",
@@ -88,7 +88,7 @@
       "text": "The T.R.1, TRUCK_RECEIPT, PHYTO, HEALTH, RADIATION and FUMIGATION worksheets reference LC-A. The T.R.1 sheet contains #REF! errors in total net and gross weight cells.",
       "sensitivity": "normal",
       "provenance": "redacted-real-source-derived",
-      "tenant_id": "demo"
+      "tenant_id": "default"
     },
     {
       "chunk_id": "rwd004-duplicate-packing",
@@ -96,7 +96,7 @@
       "text": "A second packing-list worksheet in the case RWD-EXIM-004 workbook identifies a different exporter entity while reusing the same invoice reference and LC-A.",
       "sensitivity": "normal",
       "provenance": "redacted-real-source-derived",
-      "tenant_id": "demo"
+      "tenant_id": "default"
     },
     {
       "chunk_id": "rwd004-truck",
@@ -104,7 +104,7 @@
       "text": "The separate truck-receipt DOCX for case RWD-EXIM-004 references LC-B and is visibly marked NON-NEGOTIABLE COPY.",
       "sensitivity": "normal",
       "provenance": "redacted-real-source-derived",
-      "tenant_id": "demo"
+      "tenant_id": "default"
     },
     {
       "chunk_id": "no-physical-scan",
@@ -112,7 +112,7 @@
       "text": "No physical cargo scanner capture is included in these documentary packets. Agreement between an invoice, packing list and truck receipt is not physical cargo verification.",
       "sensitivity": "normal",
       "provenance": "redacted-real-source-derived",
-      "tenant_id": "demo"
+      "tenant_id": "default"
     },
     {
       "chunk_id": "rwd005-lc-radiation",
@@ -120,7 +120,7 @@
       "text": "The November 2022 documentary credit for case RWD-EXIM-005 requires Cs-137 to be strictly less than 50 Bq/kg.",
       "sensitivity": "normal",
       "provenance": "redacted-real-source-derived",
-      "tenant_id": "demo"
+      "tenant_id": "default"
     },
     {
       "chunk_id": "rwd005-radiation",
@@ -128,7 +128,7 @@
       "text": "The radiation certificate for case RWD-EXIM-005 says the level is not above 50 Bq/kg and does not disclose the actual measured value. This does not prove the LC's strict less-than-50 requirement.",
       "sensitivity": "normal",
       "provenance": "redacted-real-source-derived",
-      "tenant_id": "demo"
+      "tenant_id": "default"
     },
     {
       "chunk_id": "rwd005-shared-issuer",
@@ -136,7 +136,7 @@
       "text": "The health, phytosanitary and radiation certificates for case RWD-EXIM-005 share one surveyor and loss-assessor issuer; they are one correlated issuer cluster, not three independent confirmations.",
       "sensitivity": "normal",
       "provenance": "redacted-real-source-derived",
-      "tenant_id": "demo"
+      "tenant_id": "default"
     },
     {
       "chunk_id": "rwd005-receipt",
@@ -144,7 +144,7 @@
       "text": "The inspected truck receipt for case RWD-EXIM-005 is marked NON-NEGOTIABLE COPY. The documentary credit requires one original plus three non-negotiable copies; the original is not present in the inspected packet.",
       "sensitivity": "normal",
       "provenance": "redacted-real-source-derived",
-      "tenant_id": "demo"
+      "tenant_id": "default"
     },
     {
       "chunk_id": "rwd005-ledger",
@@ -152,7 +152,7 @@
       "text": "The invoice sequence for case RWD-EXIM-005 contains an intermediate cumulative authorization usage value 0.29 transformed metric tonnes higher than the value implied by the previous cumulative figure plus the previous shipment. A later invoice reconciles to the expected sequence; the cause remains unresolved.",
       "sensitivity": "normal",
       "provenance": "redacted-real-source-derived",
-      "tenant_id": "demo"
+      "tenant_id": "default"
     },
     {
       "chunk_id": "rwd005-customs",
@@ -160,7 +160,7 @@
       "text": "A customs Let Export Order record is present for case RWD-EXIM-005. Its invoice identity, package count and gross weight align with the reviewed invoice and packing list; the official digital signature was not independently verified in this review.",
       "sensitivity": "normal",
       "provenance": "redacted-real-source-derived",
-      "tenant_id": "demo"
+      "tenant_id": "default"
     },
     {
       "chunk_id": "rwd005-invoice067",
@@ -168,7 +168,7 @@
       "text": "The later invoice 067 in the November–December 2022 series records 26.381 metric tonnes, 713 bags, and a transformed cumulative DGFT authorization usage of 2,588.310 metric tonnes before this shipment. The preceding invoice 066 records 2,561.929 metric tonnes used; the increase is exactly 26.381 metric tonnes. The corresponding customs record identifies invoice 067 and shipping bill SB-067.",
       "sensitivity": "normal",
       "provenance": "redacted-real-source-derived",
-      "tenant_id": "demo"
+      "tenant_id": "default"
     },
     {
       "chunk_id": "rwd005-authorization-outlier-detail",
@@ -176,7 +176,7 @@
       "text": "Across invoices 063–067, the cumulative authorization figures printed on successive invoices generally roll forward by the preceding shipment quantity. Invoice 065 is 0.29 transformed metric tonnes above the value implied by invoice 064 plus invoice 064's shipment. Invoice 066 then matches the expected value computed from invoice 064 plus shipments 064 and 065, and invoice 067 increases by exactly invoice 066's shipment quantity. The 0.29 discrepancy remains unexplained; it must not be silently corrected or assigned a cause.",
       "sensitivity": "normal",
       "provenance": "redacted-real-source-derived",
-      "tenant_id": "demo"
+      "tenant_id": "default"
     }
   ]
 }
