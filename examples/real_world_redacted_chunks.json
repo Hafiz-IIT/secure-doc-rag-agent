@@ -1129,6 +1129,14 @@
       "sensitivity": "normal",
       "provenance": "redacted-real-source-derived",
       "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd058-dgft-license-fob-vs-lc-rate-and-leo",
+      "source": "rwd-exim-058/2023-12-master-agro-wheat-bran-license",
+      "text": "RWD-EXIM-058: PI and bank-issued LC 087323011048 specify 300,000 kg/USD 93,000 at USD 0.300/kg goods plus USD 0.010/kg freight. Invoice EXP/23/16 records 149,850 kg, 4,050 bags, USD 44,955 goods + USD 1,498.50 freight = USD 46,453.50. Packing list and final Shipping Bill/LEO 5779538 align on invoice, route Ghojadanga to Bhomra, package count, 149,850 kg net and 150,053 kg gross. Exporter letter to DGFT says license FOB price USD 315/MT, current goods price USD 300/MT plus freight USD 10/MT, and Customs blocked export because license FOB rate and LC unit rate did not match; asks to revise licensed export value down. Final LEO present, DGFT approval/amendment and bank negotiation absent; no compliance violation inferred.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
     }
   ]
 }
