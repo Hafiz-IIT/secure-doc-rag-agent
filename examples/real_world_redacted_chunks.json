@@ -1009,6 +1009,14 @@
       "sensitivity": "normal",
       "provenance": "redacted-real-source-derived",
       "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd043-three-invoice-lc1194-reconciliation",
+      "source": "rwd-exim-043/2024-07-lc1194-partial-shipments",
+      "text": "RWD-EXIM-043: Bank-issued MT700 LC and PI specify 300,000 kg/USD 99,300 at FCA goods USD 0.326/kg plus freight USD 0.005/kg. Invoices 039 (61,945 kg/USD 20,441.85), 040 (75,000 kg/USD 24,750) and fresh 044 (100,078 kg/USD 33,125.82) total 237,023 kg/USD 78,317.67, leaving 62,977 kg/USD 20,982.33. All values reconcile to LC/PI rates. Invoice 044 email says ignore earlier invoice 042 mail; do not double-count prior packet.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
     }
   ]
 }
