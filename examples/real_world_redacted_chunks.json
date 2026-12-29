@@ -845,7 +845,7 @@
     {
       "chunk_id": "rwd027-pi-rate-conflict",
       "source": "rwd-exim-027/invoice-069-and-prior-pi",
-      "text": "Case RWD-EXIM-027: invoice INV-GAMMA-069 dated 07-Oct-2024 cites PI-GAMMA-009-3 dated 12-May-2024 and displays goods at USD 0.275/kg plus freight USD 0.005/kg. The same PI copy, its prior LC and three visually reviewed earlier invoice/packing-list pairs (061, 062 and 063) consistently specify goods at USD 0.295/kg plus freight USD 0.005/kg. Invoice 069 cites a different LC, but that LC and any revised PI/amendment were not attached to the inspected email. The governing price remains unresolved; do not label this a proven LC breach.",
+      "text": "Case RWD-EXIM-027: six visually reviewed invoice/packing records (061, 062, 063, 069, 073A and 073B) cite the same PI-GAMMA-009-3 dated 12-May-2024 across multiple LC chains. The 061–063 invoices show goods at USD 0.295/kg plus freight USD 0.005/kg; invoices 069, 073A and 073B show goods at USD 0.275/kg plus freight USD 0.005/kg. If the same unrevised 30,000 kg / USD 9,000 transformed PI governs all six, their aggregate transformed quantity is 41,901.6 kg and value USD 12,170.532, conditionally exceeding the PI by 11,901.6 kg and USD 3,170.532. Revised PIs or amendments and the later LCs are not attached; do not assert over-shipment or LC breach without them.",
       "sensitivity": "normal",
       "provenance": "redacted-real-source-derived",
       "tenant_id": "default"
@@ -861,7 +861,15 @@
     {
       "chunk_id": "rwd027-shipment-arithmetic",
       "source": "rwd-exim-027/invoice-069-packing-list",
-      "text": "RWD-EXIM-027 invoice 069 and packing list agree on 1,351 bags × 37 kg = 49,987 kg net, 50,122.10 kg gross and transformed invoice total USD 1,399.636. The attached truck receipt is marked NON-NEGOTIABLE COPY. The governing LC for invoice 069 was not attached, so its receipt-form requirement cannot be inferred.",
+      "text": "RWD-EXIM-027 invoice 069 and packing list agree on 1,351 bags × 3.7 kg = 4,998.7 transformed kg net, 5,012.21 transformed kg gross and transformed invoice total USD 1,399.636. The attached truck receipt is marked NON-NEGOTIABLE COPY. The governing LC for invoice 069 was not attached, so its receipt-form requirement cannot be inferred.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd027-073a-073b-review",
+      "source": "rwd-exim-027/invoices-073A-073B-and-packing-lists",
+      "text": "RWD-EXIM-027 invoices 073A and 073B dated 16-Oct-2024 and their two packing lists were visually reviewed. Invoice 073A reconciles 1,420 bags × 5 kg = 7,100 transformed kg net and USD 1,988 transformed at goods rate USD 0.275/kg plus freight USD 0.005/kg. Invoice 073B reconciles 580 × 5 kg plus 1,351 × 3.7 kg = 7,898.7 transformed kg net and USD 2,211.636 transformed at the same rates. Both cite PI-GAMMA-009-3 and a separate LC reference; the email contains only the four invoice/packing attachments, not the LC or PI copy.",
       "sensitivity": "normal",
       "provenance": "redacted-real-source-derived",
       "tenant_id": "default"
