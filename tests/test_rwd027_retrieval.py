@@ -30,6 +30,20 @@ class Rwd027RetrievalTests(unittest.TestCase):
         self.assertIn("contains only three attachments", draft.answer)
         self.assertIn("does not establish their absence from the wider transaction", draft.answer)
 
+
+    def test_conditional_six_invoice_pi_allocation_overrun_is_retrievable(self):
+        draft = extractive_draft(self.rag, "RWD-EXIM-027 six invoices 061 062 063 069 073A 073B same PI cumulative 41901.6 11901.6", min_hits=1)
+        self.assertTrue(draft.sufficient_evidence)
+        self.assertIn("41,901.6 kg", draft.answer)
+        self.assertIn("11,901.6 kg", draft.answer)
+        self.assertIn("do not assert over-shipment", draft.answer)
+
+    def test_073a_073b_invoice_and_packing_arithmetic_is_retrievable(self):
+        draft = extractive_draft(self.rag, "RWD-EXIM-027 invoices 073A 073B packing list 7100 7898.7 transformed kg", min_hits=1)
+        self.assertTrue(draft.sufficient_evidence)
+        self.assertIn("7,100 transformed kg", draft.answer)
+        self.assertIn("7,898.7 transformed kg", draft.answer)
+
     def test_invoice_packing_arithmetic_and_receipt_scope_are_retrievable(self):
         draft = extractive_draft(self.rag, "RWD-EXIM-027 1351 bags 49987 kg net 50122.10 kg gross non-negotiable copy", min_hits=1)
         self.assertTrue(draft.sufficient_evidence)
