@@ -817,6 +817,22 @@
       "sensitivity": "normal",
       "provenance": "redacted-real-source-derived",
       "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd026-invoice-versioning",
+      "source": "rwd-exim-026/invoice-versions",
+      "text": "Case RWD-EXIM-026 contains two versions of invoice INV-BETA-027 dated 02-Oct-2025. The original version displays transformed freight USD 37.463 and goods plus freight USD 2172.826 against total USD 2172.825. The next-day fresh invoice changes freight to USD 37.462 while retaining the same total, so the revised displayed arithmetic reconciles. Preserve both versions and do not assume which version was submitted to the bank.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd026-receipt-form",
+      "source": "rwd-exim-026/truck-receipt",
+      "text": "The truck receipt for case RWD-EXIM-026 matches the packing list and invoice on 2,025 bags, 74,925 kg net and 75,127.50 kg gross, but is marked NON-NEGOTIABLE COPY. The documentary credit requires one original plus three non-negotiable copies; the attached copy does not establish the original and full presentation set.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
     }
   ]
 }
