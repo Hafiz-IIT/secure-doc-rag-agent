@@ -905,6 +905,22 @@
       "sensitivity": "normal",
       "provenance": "redacted-real-source-derived",
       "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd031-mt707-revised-pi-invoice",
+      "source": "rwd-exim-031/2026-05-mt700-mt707-revised-pi",
+      "text": "RWD-EXIM-031: Original ACKed MT700 states USD 25,000 and 100,000 kg. MT707 message-preparation report dated 18-May-2026 increases amount by USD 600 and replaces goods rate with USD 0.251/kg plus USD 0.005/kg freight. Revised PI states 100,000 kg and USD 25,600. Invoice 002 is 86,240 kg: goods USD 21,646.24 plus freight USD 431.20 = USD 22,077.44, leaving 13,760 kg and USD 3,522.56. MT707 network ACK and insurer-issued addendum not established. Attached truck receipt is a non-negotiable copy; final original/full-set bank presentation unverified.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd032-2026-partial-shipment-positive",
+      "source": "rwd-exim-032/2026-05-invoice003-swift-pi",
+      "text": "RWD-EXIM-032: SWIFT MT700 message-preparation report and PI identify wheat bran 250,000 kg / USD 71,250 at USD 0.280/kg goods plus USD 0.005/kg freight. Invoice 003 shipment is 82,000 kg, 1,640 bags × 50 kg, goods USD 22,960 plus freight USD 410 = USD 23,370. Packing list shows gross 82,164 kg. Truck receipt attachment is marked NON-NEGOTIABLE COPY. The reviewed LC attachment is a message-preparation report, not a network-ACKed MT700; final bank presentation/payment not established.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
     }
   ]
 }
