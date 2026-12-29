@@ -921,6 +921,22 @@
       "sensitivity": "normal",
       "provenance": "redacted-real-source-derived",
       "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd033-invoice-number-collision-and-three-lc-chains",
+      "source": "rwd-exim-033/2025-09-three-credit-chains",
+      "text": "RWD-EXIM-033: Ten invoice email packets map to three wheat-bran credits. Invoice number TOGE/021/2025-26 is reused on two different LCs with different dates, quantities and values: 75,024 kg/USD 21,756.96 under LC-THETA-0509 and 177,048 kg/USD 51,343.92 under LC-THETA-11481. LC-0509's four email-listed shipments total 342,740 kg/USD 99,394.60; with a +10% tolerance ceiling of 275,000 kg/USD 79,750 this is above ceiling if all four are separate drawings. Excluding the reused 021 record gives 267,716 kg/USD 77,637.64, within tolerance. The LC-0509 attachment is a message-preparation report, not a network ACK. LC-11481 has two invoice emails totaling 244,462 kg/USD 70,893.98 and a bank-ACKed FIN799 correction to the master PI reference. Resolve the signed invoice 021 originals and final bank allocation before deciding the 0509 overrun.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd034-four-invoice-near-tolerance-ceiling",
+      "source": "rwd-exim-034/2025-09-lc11512-four-partial-shipments",
+      "text": "RWD-EXIM-034: Four invoice emails under LC-IOTA-1512 total 274,997 kg and USD 79,749.13. The bank-ACKed MT700 and PI specify 250,000 kg and USD 72,500 with ±10% tolerance, making the ceiling 275,000 kg and USD 79,750. The located invoice sequence is within tolerance by only 3 kg and USD 0.87, not above it. Each invoice amount reconciles at USD 0.285/kg goods plus USD 0.005/kg freight. Final bank utilization, any other drawings and adjustments remain unverified.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
     }
   ]
 }
