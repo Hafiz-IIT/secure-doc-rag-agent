@@ -897,6 +897,14 @@
       "sensitivity": "normal",
       "provenance": "redacted-real-source-derived",
       "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd030-amended-lc-two-partial-shipments",
+      "source": "rwd-exim-030/2025-12_to_2026-02-lc-correction-amendment-and-invoices",
+      "text": "RWD-EXIM-030 links two AYAZ wheat-bran partial shipments to a bank-ACKed MT700, FIN799 correction, FIN707 Amendment 01 and scanned PI. Original LC latest shipment date was 13-Jan-2026 and expiry 03-Feb-2026. The bank-issued amendment dated 09-Feb-2026 extends latest shipment to 23-Feb-2026 and expiry to 16-Mar-2026, so invoice 011 shipment dated 15-Feb-2026 is within amended dates. Invoice 009: 75,000 kg, USD 19,875. Invoice 011: 69,810 kg, USD 18,499.65. Combined: 144,810 kg and USD 38,374.65 against 150,000 kg and USD 39,750. Unit price is USD 0.260/kg goods plus USD 0.005/kg freight. Both truck receipt attachments in the customs email packets are marked NON-NEGOTIABLE COPY, while the MT700 calls for one original plus three copies marked FREIGHT PREPAID; final bank presentation of the original is not established. The FIN799 deletes the literal DATE: 22/11/2025 from field 45A. Do not flag invoice 011 as late under the original date without considering the subsequent bank amendment.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
     }
   ]
 }
