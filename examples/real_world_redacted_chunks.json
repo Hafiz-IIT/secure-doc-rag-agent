@@ -409,6 +409,46 @@
       "sensitivity": "normal",
       "provenance": "redacted-real-source-derived",
       "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd012-lc-amendment",
+      "source": "rwd-exim-012/MT700-MT707-and-revised-PI",
+      "text": "Case RWD-EXIM-012: the original documentary credit was USD 25,000, and SWIFT Amendment 01 dated 18-May-2026 increased it by USD 600 to USD 25,600 and changed the wheat-bran goods rate to USD 0.251/kg, with freight USD 0.005/kg. The revised proforma invoice matches the amended amount and rates; the 86,240 kg invoice arithmetic also reconciles.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd012-dgft-validity",
+      "source": "rwd-exim-012/invoice-and-DGFT-license",
+      "text": "For case RWD-EXIM-012, invoice MEC/002/2026-27 dated 18-May-2026 claims DGFT authorization 0151027798 is valid through 07-Sep-2026. The attached original authorization and amendment sheet dated 24-Sep-2025 both show validity through 07-Mar-2026; the amendment adds permitted buyers but does not extend validity. No extension is present in this packet. Obtain the official electronic authorization and verify its UDIN before deciding.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd012-authorization-ledger",
+      "source": "rwd-exim-012/authorization-quantity-ledger",
+      "text": "The original DGFT authorization for case RWD-EXIM-012 states 1,000.000 MT total, 334.150 MT used and 565.990 MT balance. Total minus used calculates to 665.850 MT, leaving a 99.860 MT gap in the original values. Do not infer the cause or silently repair the printed balance.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd012-coo",
+      "source": "rwd-exim-012/FIEO-certificate-of-origin",
+      "text": "FIEO non-preferential certificate of origin FIEO/2026/016/0317177A00024523 for case RWD-EXIM-012 matches invoice MEC/002/2026-27 dated 18-May-2026, 1,760 bags, net 86,240 kg and gross 86,416 kg. The supplied PDF displays 'Signature Not Verified'; a QR code is present but independent QR/authenticity verification has not been performed.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd012-packet-scope",
+      "source": "rwd-exim-012/email-and-LC-document-list",
+      "text": "The 18-May-2026 email for case RWD-EXIM-012 describes the attachments as documents for customs clearance. The inspected set does not include the LC-required phytosanitary, radiation and health certificates, customs-passed export/import evidence, shipment insurance advice, roadworthy packing certificate, truck-operator approval or bag-marking certificates. This means they are not observed in this email packet, not necessarily absent from the wider transaction.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
     }
   ]
 }
