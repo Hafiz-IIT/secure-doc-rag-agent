@@ -1081,6 +1081,14 @@
       "sensitivity": "normal",
       "provenance": "redacted-real-source-derived",
       "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd052-lc1632-two-invoices-tolerance",
+      "source": "rwd-exim-052/2025-10-lc1632-invoices028-029",
+      "text": "RWD-EXIM-052: Bank-issued MT700 LC 086325011632 and PI /1 specify 190,000 kg/USD 55,100 at FCA goods USD 0.285/kg plus freight USD 0.005/kg, with ±10% tolerance and total drawings capped including tolerance. Invoice 028 (100,048 kg/USD 29,013.92) and 029 (102,012 kg/USD 29,583.48) total 202,060 kg/USD 58,597.40, above base but below +10% ceilings 209,000 kg/USD 60,610. Values match rate; complete bank drawing ledger still needed.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
     }
   ]
 }
