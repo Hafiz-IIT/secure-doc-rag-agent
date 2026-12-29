@@ -705,6 +705,22 @@
       "sensitivity": "normal",
       "provenance": "redacted-real-source-derived",
       "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd020-leo-match",
+      "source": "rwd-exim-020/invoice-and-LEO-6478820",
+      "text": "Case RWD-EXIM-020 is a December 2022 wheat-bran invoice GTE/074/2022-23 dated 27-Dec-2022. Invoice and LEO shipping bill 6478820 agree on 1,918 packages and gross weight 71,349.6 kg. The invoice arithmetic reconciles. Truck receipt 218517 is referenced but its standalone document was not attached to the retrieved email.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd021-leo-five-truck-match",
+      "source": "rwd-exim-021/invoice-LEO-and-five-truck-checklist",
+      "text": "Case RWD-EXIM-021 is a December 2022 wheat-bran shipment under invoice GTE/075/2022-23. Invoice and LEO shipping bill 6539102 agree on 3,081 packages, 113,997 kg net and 114,613.2 kg gross. The five-truck checklist allocations sum exactly to 3,081 packages and 114,613.2 kg gross. Individual vehicle receipts are not included in the retrieved email.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
     }
   ]
 }
