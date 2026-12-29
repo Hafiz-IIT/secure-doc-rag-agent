@@ -737,6 +737,22 @@
       "sensitivity": "normal",
       "provenance": "redacted-real-source-derived",
       "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd023-leo-match",
+      "source": "rwd-exim-023/invoice-and-LEO-5779538",
+      "text": "Case RWD-EXIM-023 is a December 2023 wheat-bran invoice EXP/23/16 dated 04-Dec-2023. Invoice and LEO shipping bill 5779538 agree on 4,050 bags and 150,053 kg gross. The invoice value is USD 46,453.50 and references LC 087323011048 with amendment 1 dated 16-Nov-2023; the LC and amendment were not attached to the retrieved email.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd023-six-truck-allocation",
+      "source": "rwd-exim-023/six-vehicle-export-checklist",
+      "text": "The six-vehicle checklist for case RWD-EXIM-023 records 675 bags on each vehicle, total 4,050 bags. The five vehicles have gross weights 25,008 kg each and the sixth 25,013 kg, summing to 150,053 kg, consistent with invoice and LEO.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
     }
   ]
 }
