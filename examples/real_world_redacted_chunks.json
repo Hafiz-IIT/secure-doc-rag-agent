@@ -1113,6 +1113,14 @@
       "sensitivity": "normal",
       "provenance": "redacted-real-source-derived",
       "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd056-lc0611-six-invoices-duplicate-007",
+      "source": "rwd-exim-056/2025-04-lc0611-invoices006-011",
+      "text": "RWD-EXIM-056: Bank-issued MT700 LC 086325010611 and PI /3 specify 500,000 kg/USD 162,500 at FCA goods USD 0.320/kg plus freight USD 0.005/kg, with ±10% tolerance. Six unique invoices 006–011 total 531,424 kg/USD 172,712.80, within +10% ceilings 550,000 kg/USD 178,750. Invoice 007 is in two separate Gmail threads with identical invoice number, quantity, value, date and five-doc checklist; count once and preserve duplicate message provenance. Final bank presentation/drawing ledger still required.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
     }
   ]
 }
