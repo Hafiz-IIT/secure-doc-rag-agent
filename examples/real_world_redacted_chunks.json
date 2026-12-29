@@ -617,6 +617,70 @@
       "sensitivity": "normal",
       "provenance": "redacted-real-source-derived",
       "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd017-invoice120-current-tabs",
+      "source": "rwd-exim-017/invoice120-workbook-invoice-and-packing-tabs",
+      "text": "Case RWD-EXIM-017: the current invoice and packing tabs for AYAZ invoice MEC/120/2024-25 dated 29-Dec-2024 show 1,000 bags × 50 kg, 50,000 kg net, 50,100 kg gross, goods USD 18,750 at USD 0.375/kg, freight USD 250 at USD 0.005/kg, total USD 19,000. These are workbook values from unsigned duplicate copies, not proof of executed originals.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd017-LC-reference-conflict",
+      "source": "rwd-exim-017/workbook-LC-and-invoice-tabs",
+      "text": "The invoice and current packing tabs for case RWD-EXIM-017 declare LC 086324012204 dated 29-Dec-2024. The separate LC worksheet and PHYTO/HEALTH/RADIATION/FUMIGATION tabs instead reference LC 086324012162 dated 22-Dec-2024. No bank-issued MT700 for 012204 was found in the targeted mailbox search. The worksheet is not an original SWIFT credit.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd017-stale-truck-tabs",
+      "source": "rwd-exim-017/workbook-TR-and-truck-receipt-tabs",
+      "text": "For case RWD-EXIM-017, the embedded TRUCK_RECEIPT tab contains older PI MEC/P/022/23-24/16 dated 12-Oct-2023 and LC 086324010632 dated 31-Mar-2024. The T.R.1 tab has different bank branch and notify-party details and also contains old PI/LC references. The separate DOCX has a blank non-negotiable receipt form image and extracted text 224178 only; it does not establish a completed receipt.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd017-unsigned-cert-tabs",
+      "source": "rwd-exim-017/workbook-certificate-tabs",
+      "text": "The PHYTO, HEALTH, RADIATION and FUMIGATION tabs in case RWD-EXIM-017 have no visible issuer identity, certificate number, signature or stamp and reference LC 012162 rather than invoice LC 012204. The radiation text says significantly less than 50 Bq/kg but gives no measured result; the health text says fit for human consumption. Treat these as unsigned worksheet drafts, not issued competent-authority certificates.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd017-duplicate-tab",
+      "source": "rwd-exim-017/workbook-duplicate-packing-list",
+      "text": "The case RWD-EXIM-017 workbook contains two packing-list tabs. PACKING LIST. contains current AYAZ invoice 120 data; PACKING LIST contains IMPEXO VENTURES LLP and an unrelated transaction with broken #REF! formulas. Exporting the wrong tab could produce an incorrect third-party document.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd018-invoice-reconcile",
+      "source": "rwd-exim-018/invoice115-packing-and-truck-receipt",
+      "text": "Case RWD-EXIM-018 is AYAZ invoice MEC/115/2024-25 dated 23-Dec-2024. Invoice, signed packing list and truck receipt agree on 2,239 bags × 37 kg, net 82,843 kg, gross 83,066.90 kg, goods USD 31,066.13 at USD 0.375/kg, freight USD 414.21 at USD 0.005/kg and total USD 31,480.34. The truck receipt is a non-negotiable copy.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd018-auth-progression",
+      "source": "rwd-exim-018/authorization-sequence-to-invoice120",
+      "text": "Invoice 115 in case RWD-EXIM-018 reports DGFT authorization 0151008466 usage 2,872.602 MT and balance 2,077.398 MT. The linked invoice 120 workbook six days later reports usage 2,955.445 MT and balance 1,994.555 MT. The usage increase is exactly 82.843 MT, equal to invoice 115 shipment quantity. Both sets of figures sum to 4,950 MT and both dates are within authorization validity through 04-May-2025.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd018-email-missing-attachments",
+      "source": "rwd-exim-018/email-attachment-inventory",
+      "text": "The 23-Dec-2024 email for case RWD-EXIM-018 lists five expected attachments including LC copy and PI, but only three attachments were actually present: commercial invoice, packing list and truck receipt. The original MT700 and PI were not found in the targeted mailbox search.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
     }
   ]
 }
