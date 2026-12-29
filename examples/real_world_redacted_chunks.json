@@ -961,6 +961,22 @@
       "sensitivity": "normal",
       "provenance": "redacted-real-source-derived",
       "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd038-near-exact-150mt-lc-utilization",
+      "source": "rwd-exim-038/2024-06-lc0232-two-partial-shipments",
+      "text": "RWD-EXIM-038: Bank-ACKed LC and PI specify 150,000 kg/USD 50,250 at USD 0.330/kg goods plus USD 0.005/kg freight. Two invoice emails (74,999 kg/USD 25,124.67 each) total 149,998 kg/USD 50,249.34, leaving 2 kg and USD 0.66. Both values reconcile to the stated rate. No final bank negotiation or destination customs release is asserted.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd039-invoice035-email-scan-value-conflict",
+      "source": "rwd-exim-039/2024-06-lc0236-invoices035-037",
+      "text": "RWD-EXIM-039: Bank-ACKed LC/PI specify 300,000 kg/USD 99,300 at USD 0.326/kg goods plus USD 0.005/kg freight. Three scanned invoices total 216,405 kg/USD 71,630.06. Invoice 035 email body states USD 33,500, but signed invoice scan states goods USD 32,600 plus freight USD 500 = USD 33,100, which matches the LC/PI rate. A related message has invoice-035 subject but invoice-034 body under a different LC. Invoice 037's fresh email says to ignore previous mail. Preserve message/attachment version provenance; do not count misthreaded email as another shipment.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
     }
   ]
 }
