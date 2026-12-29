@@ -119,6 +119,18 @@ class RealWorldEvidenceRetrievalTests(unittest.TestCase):
         self.assertIn("DRAFT", origin.answer)
         self.assertIn("final issued certificate was not observed", origin.answer)
 
+    def test_2025_ayaz_fin799_correction_deletes_erroneous_field45a_date(self):
+        draft = extractive_draft(self.rag, "LC 086325012036 FIN799 correction delete DATE 22/11/2025 field 45A", min_hits=1)
+        self.assertTrue(draft.sufficient_evidence)
+        self.assertIn("explicitly instructs deletion", draft.answer)
+        self.assertIn("network ACK", draft.answer)
+        self.assertIn("not treat the deleted date as an active term", draft.answer)
+
+    def test_2025_ayaz_license_valid_on_invoice_date(self):
+        draft = extractive_draft(self.rag, "DGFT authorization 0151027798 valid through 07 March 2026 invoice 09 December 2025", min_hits=1)
+        self.assertTrue(draft.sufficient_evidence)
+        self.assertIn("within the stated validity", draft.answer)
+
     def test_2026_muddassir_truck_receipt_pi_reference_is_not_invoice_conflict(self):
         draft = extractive_draft(self.rag, "truck receipt 212714 proforma invoice TOGE/P/013/26-27 commercial invoice TOGE/003/2026-27", min_hits=1)
         self.assertTrue(draft.sufficient_evidence)
