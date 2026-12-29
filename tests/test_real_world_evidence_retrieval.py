@@ -93,6 +93,16 @@ class RealWorldEvidenceRetrievalTests(unittest.TestCase):
         self.assertTrue(receipt.sufficient_evidence)
         self.assertIn("original is not present", receipt.answer)
 
+    def test_2022_invoice_067_and_ledger_outlier_are_retrievable(self):
+        later = extractive_draft(self.rag, "invoice 067 authorization cumulative usage", min_hits=1)
+        self.assertTrue(later.sufficient_evidence)
+        self.assertIn("2,588.310", later.answer)
+        self.assertIn("26.381", later.answer)
+        outlier = extractive_draft(self.rag, "invoice 065 0.29 authorization usage discrepancy", min_hits=1)
+        self.assertTrue(outlier.sufficient_evidence)
+        self.assertIn("0.29", outlier.answer)
+        self.assertIn("must not be silently corrected", outlier.answer)
+
     def test_2022_customs_leo_is_not_claimed_cryptographically_verified(self):
         draft = extractive_draft(self.rag, "customs LEO official digital signature", min_hits=1)
         self.assertTrue(draft.sufficient_evidence)
