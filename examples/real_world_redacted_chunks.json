@@ -177,6 +177,70 @@
       "sensitivity": "normal",
       "provenance": "redacted-real-source-derived",
       "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd006-lc-terms",
+      "source": "rwd-exim-006/documentary-credit",
+      "text": "The 2021 documentary credit for case RWD-EXIM-006 permits partial shipments, covers transformed quantity 100 metric tonnes with 10 percent tolerance, has a latest shipment date before the three observed partial shipments, and expires later. It requires original clean truck receipts to the order of the issuing bank and a final certificate of origin from a chamber or government-approved organization.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd006-aggregate",
+      "source": "rwd-exim-006/three-invoice-series",
+      "text": "Three transformed partial shipments for case RWD-EXIM-006 are 29.6925, 40.0000 and 29.9700 metric tonnes, totaling 99.6625 metric tonnes. Their transformed invoice totals are 1,840.935, 2,480.000 and 1,858.140 USD, totaling 6,179.075 USD against a transformed 6,200 USD documentary credit. The aggregate quantity and value are within the credit limits.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd006-receipts",
+      "source": "rwd-exim-006/three-truck-receipts",
+      "text": "All three inspected truck receipts for case RWD-EXIM-006 are marked NON-NEGOTIABLE COPY. The documentary credit requires a full set of original clean truck receipts drawn to the order of the issuing bank. The inspected packets do not contain the originals; a separate original may exist elsewhere.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd006-origin-drafts",
+      "source": "rwd-exim-006/certificates-of-origin",
+      "text": "The certificate-of-origin copies attached for all three shipments in case RWD-EXIM-006 are visibly marked DRAFT. The documentary credit requires a certificate from a chamber of commerce or a government-approved organization. A final issued certificate was not observed in the inspected packets; a final may exist elsewhere.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd006-issuer",
+      "source": "rwd-exim-006/phyto-and-fumigation-certificates",
+      "text": "The phytosanitary and fumigation certificates for case RWD-EXIM-006 carry the same surveyor and loss-assessor issuer and government-approval claim. The phytosanitary certificate contains the requested import-permit, origin, fumigation and soil-free declarations, but the issuer's competent-authority status has not been independently verified.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd006-radiation",
+      "source": "rwd-exim-006/radiation-certificates",
+      "text": "The additional radiation certificate in case RWD-EXIM-006 reports less than 10 Bq/kg for Caesium-134 and Caesium-137. The reviewed documentary credit does not list a radiation certificate as a required document; this is additional supporting evidence, not a credit requirement.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd006-customs",
+      "source": "rwd-exim-006/customs-records",
+      "text": "Customs shipping-bill and Let Export Order records were observed for invoices 006 and 007 in case RWD-EXIM-006. Invoice 006 has a shipping bill dated 22 January 2022 and LEO dated 31 January 2022; invoice 007 has a shipping bill dated 13 February 2022 and LEO dated 15 February 2022. The corresponding customs export record for invoice 005 was not found in the searched packet/mailbox.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd006-purchase-bills",
+      "source": "rwd-exim-006/supplier-purchase-bills",
+      "text": "Four supplier purchase bills associated with invoice 006 in case RWD-EXIM-006 list 420, 420, 360 and 400 bags and transformed quantities 105, 105, 90 and 100 quintals. They total 1,600 bags and 400 transformed quintals, matching the transformed 40 metric tonne export invoice.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
     }
   ]
 }
