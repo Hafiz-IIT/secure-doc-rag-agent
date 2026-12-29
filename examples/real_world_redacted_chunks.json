@@ -953,6 +953,14 @@
       "sensitivity": "normal",
       "provenance": "redacted-real-source-derived",
       "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd037-contract-swift-bank-realisation-chain",
+      "source": "rwd-exim-037/2025-06-yellow-peas-tt-payment",
+      "text": "RWD-EXIM-037: Signed contract and buyer-accepted PI specify 27 MT yellow peas bran at USD 365/MT, total USD 9,855, 100% advance by TT. Bank-ACKed MT103 records USD 9,855; bank inward-remittance advice records USD 9,855 realised; invoice is USD 9,855. Invoice arithmetic: 27,000 kg × USD 0.360 goods + USD 0.005 freight = USD 9,855. Packing breakdown 875×19 kg + 691×15 kg + 1×10 kg = 27,000 kg; gross 27,156.70 kg. Bank advice gross INR 854,029.37 and net INR 852,816.74 differ by INR 1,212.63; five printed fee/tax lines sum INR 1,212.64, a one-paise difference. Strong payment evidence, not destination customs-release proof.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
     }
   ]
 }
