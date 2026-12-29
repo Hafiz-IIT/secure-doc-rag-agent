@@ -63,6 +63,10 @@ Do not load real confidential customer documents into this prototype as though i
 
 The repository now includes a transformed, redacted evidence-chunk set from five inspected EXIM packets. Tests check that retrieval preserves both sides of a conflicting LC reference, does not turn “not above 50” into “less than 50”, reports an undisclosed measured value as undisclosed, and does not infer physical cargo observations from documents. See [`examples/real_world_redacted_chunks.json`](examples/real_world_redacted_chunks.json). These are research fixtures, not raw customer documents; do not ingest the original confidential PDFs into this prototype.
 
+## 2021–2022 multi-shipment LC evidence
+
+The real-world retrieval fixtures now include a three-partial-shipment wheat-bran LC series. Tests verify aggregate quantity/value reconciliation while preserving missing originals, draft-only origin certificates, unverified phytosanitary issuer authority and partial customs-record coverage. The additional radiation certificate is explicitly treated as not required by the reviewed credit. See [`examples/real_world_redacted_chunks.json`](examples/real_world_redacted_chunks.json).
+
 ## Boundary
 
 This is a controlled retrieval prototype—not a production enterprise RAG platform and not a claim of secure handling of arbitrary confidential data.
