@@ -785,6 +785,14 @@
       "sensitivity": "normal",
       "provenance": "redacted-real-source-derived",
       "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd024-authorization-progression",
+      "source": "rwd-exim-024/linked-invoice-002-003-004-authorization-sequence",
+      "text": "For transformed case RWD-EXIM-024, VAMA invoice 003 reports cumulative export-authorization usage 47.5068 MT after a 22.5033 MT shipment. Linked invoice 004 in RWD-EXIM-014 reports 62.4968 MT after a 14.99 MT transformed shipment; the 14.99 MT increase exactly matches invoice 004. Invoice 002 and invoice 003 shipments total 37.5069 MT, leaving 9.9999 MT of earlier cumulative usage unexplained by the retrieved invoice 002/003 packets. Invoice 001 or another adjustment has not been located; do not infer its cause.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
     }
   ]
 }
