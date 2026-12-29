@@ -585,6 +585,38 @@
       "sensitivity": "normal",
       "provenance": "redacted-real-source-derived",
       "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd017-invoice-packing-arithmetic",
+      "source": "rwd-exim-017/workbook-current-invoice-and-packing-list",
+      "text": "Case RWD-EXIM-017 is a December 2024 AYAZ wheat-bran workbook. The active invoice MEC/120/2024-25 dated 29-Dec-2024 and current PACKING LIST. sheet agree on 1,000 bags × 50 kg = 50,000 kg net, 50,100 kg gross, goods USD 18,750, freight USD 250 and total USD 19,000. This arithmetic match does not validate the other workbook tabs.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd017-credit-reference-conflict",
+      "source": "rwd-exim-017/workbook-LC-and-invoice-tabs",
+      "text": "The LC worksheet in case RWD-EXIM-017 shows LC reference 086324012162 dated 22-Dec-2024, while the invoice worksheet says documentary credit 086324012204 dated 29-Dec-2024. These are different credit references. Resolve against the bank-issued MT700 and amendment history; do not infer which is correct from the workbook.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd017-stale-transport-template",
+      "source": "rwd-exim-017/workbook-truck-receipt-and-TR1-tabs",
+      "text": "The embedded truck-receipt sheet in case RWD-EXIM-017 contains a prior PI dated 12-Oct-2023 and prior LC dated 31-Mar-2024 for USD 97,500, inconsistent with the current 29-Dec-2024 invoice. The T.R.1 tab mixes static carrier, notify-party and bank-branch text from another transaction with formulas linked to the current invoice. The actual issued receipt has not been independently reviewed.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd017-duplicate-stale-packing-sheet",
+      "source": "rwd-exim-017/workbook-duplicate-packing-list-tab",
+      "text": "Case RWD-EXIM-017 contains two packing-list worksheets. PACKING LIST. is the current AYAZ invoice sheet; PACKING LIST contains an unrelated exporter and transaction plus broken #REF! formulas. The workbook should not be treated as a clean export-ready packet until stale sheets and broken references are resolved.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
     }
   ]
 }
