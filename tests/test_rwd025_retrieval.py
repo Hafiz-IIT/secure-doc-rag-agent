@@ -1,8 +1,22 @@
+import json
 import unittest
-from test_real_world_evidence_retrieval import extractive_draft
+from pathlib import Path
+
+from grounded_response import extractive_draft
+from secure_doc_rag_agent import Chunk, SecureDocRAG
+
+
+FIXTURE = Path(__file__).resolve().parents[1] / "examples" / "real_world_redacted_chunks.json"
 
 
 class Rwd025RetrievalTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        data = json.loads(FIXTURE.read_text(encoding="utf-8"))
+        cls.rag = SecureDocRAG()
+        for item in data["chunks"]:
+            cls.rag.add(Chunk(**item))
+
     def test_duplicate_invoice_identifier_collision(self):
         draft = extractive_draft(self.rag, "RWD-EXIM-025 invoice TOGE/021/2025-26 two different shipments", min_hits=1)
         self.assertTrue(draft.sufficient_evidence)
