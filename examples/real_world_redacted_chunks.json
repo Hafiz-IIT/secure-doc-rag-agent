@@ -721,6 +721,22 @@
       "sensitivity": "normal",
       "provenance": "redacted-real-source-derived",
       "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd022-invoice-LC-match",
+      "source": "rwd-exim-022/invoice-packing-list-and-MT700",
+      "text": "Case RWD-EXIM-022 is a March 2023 wheat-bran shipment. Invoice EXP/22/80 dated 27-Mar-2023 and packing list agree on 2,700 bags, 99,900 kg net and 100,035 kg gross. Goods are USD 0.33/kg and freight USD 0.01/kg, total USD 33,966. LC 086323010489 dated 16-Mar-2023 is for USD 34,000, expires 07-Jun-2023 and allows partial shipments and transshipment. PI NAPL/FL/86/2022-23 dated 13-Mar-2023 is referenced.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd022-bilty-copy",
+      "source": "rwd-exim-022/transport-receipt-7561",
+      "text": "Transport receipt 7561 dated 27-Mar-2023 for case RWD-EXIM-022 matches the 2,700-bag wheat-bran shipment and records net 99,900 kg and gross 100,035 kg, freight prepaid, consigned to the order of the issuing bank. It is a consignee copy; the final bank presentation set has not been reviewed.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
     }
   ]
 }
