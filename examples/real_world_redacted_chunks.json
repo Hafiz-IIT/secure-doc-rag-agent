@@ -881,6 +881,14 @@
       "sensitivity": "normal",
       "provenance": "redacted-real-source-derived",
       "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd028-three-lc-pi-allocation",
+      "source": "rwd-exim-028/2025-ayaz-invoice-email-and-swift-cross-case",
+      "text": "RWD-EXIM-028 links fourteen distinct AYAZ wheat-bran invoice email records to three bank-issued MT700 credits and three PI sub-references. The original MT700 limits are 200,000 kg/USD 65,000, 500,000 kg/USD 162,500 and 500,000 kg/USD 162,500. The invoice email sequences total 219,965 kg/USD 71,488.62; 531,424 kg/USD 172,712.80; and 543,188 kg/USD 176,536.10 respectively. These are conditional quantity/value exceedances only if all located invoices are allocated to each credit and no MT707 amendment, reallocation or reversal exists. Invoice 004 and 005 email bodies state USD 150,000 for the first LC, but its bank MT700 and invoice 016 email state USD 65,000. A FIN799 correction changes the master PI reference to sub-PI /2. Invoice 007 appears in two identical email records and is counted once. Do not infer bank discrepancy, over-shipment or fraud without final bank presentation and complete amendment history.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
     }
   ]
 }
