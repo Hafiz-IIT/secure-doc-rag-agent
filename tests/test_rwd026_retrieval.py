@@ -24,6 +24,14 @@ class Rwd026RetrievalTests(unittest.TestCase):
         self.assertIn("revised displayed arithmetic reconciles", draft.answer)
         self.assertIn("do not assume which version was submitted", draft.answer)
 
+
+    def test_invoice_027_authorization_increment_reconciles_to_shipment(self):
+        draft = extractive_draft(self.rag, "RWD-EXIM-026 authorization invoice 026 027 cumulative used increment 7.4925", min_hits=1)
+        self.assertTrue(draft.sufficient_evidence)
+        self.assertIn("7.4925 transformed MT", draft.answer)
+        self.assertIn("exactly matches", draft.answer)
+        self.assertIn("remain open", draft.answer)
+
     def test_non_negotiable_receipt_copy_does_not_establish_original(self):
         draft = extractive_draft(self.rag, "RWD-EXIM-026 truck receipt NON-NEGOTIABLE COPY original plus three copies", min_hits=1)
         self.assertTrue(draft.sufficient_evidence)
