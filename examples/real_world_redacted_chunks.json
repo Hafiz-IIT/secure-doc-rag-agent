@@ -337,6 +337,46 @@
       "sensitivity": "normal",
       "provenance": "redacted-real-source-derived",
       "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd010-jute-invoice",
+      "source": "rwd-exim-010/invoice-packing-truck-and-export",
+      "text": "Case RWD-EXIM-010 is a December 2023 Janata Jute food-grade bag import. The transformed invoice and customs records agree on 84 bales, 33,600 pieces, net weight 13,020 kg, gross weight 13,314 kg and invoice value 2,520 USD. The truck challan and Bangladesh export entry carry the same shipment identity and weights.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd010-oil-test",
+      "source": "rwd-exim-010/government-jute-oil-test",
+      "text": "The Government of Bangladesh Department of Jute (Inspection), Jute Goods Testing Laboratory, reports 1.64 percent oil content on a dry-weight basis for case RWD-EXIM-010. The reviewed documents state no acceptance threshold, so the result is reported without pass/fail classification.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd010-safta-ref",
+      "source": "rwd-exim-010/SAFTA-and-Indian-BOE",
+      "text": "The attached SAFTA certificate for case RWD-EXIM-010 visibly shows reference 11731. The Indian Bill of Entry Info Type COO field appears to show EPB(K)SAFTA11734/28122023, while the eSANCHIT SAFTA DRN line is truncated to EPB(K)SAFTA1173. Retrieve the electronic SAFTA file and customs entry history before deciding whether this is a reference mismatch.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd010-tariff",
+      "source": "rwd-exim-010/tariff-crosswalk",
+      "text": "For case RWD-EXIM-010, invoice and SAFTA use HS 63051000 while the Indian Bill of Entry records CTH 63051040. This requires a customs tariff subheading review; it is not proof of misclassification.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd010-customs-status",
+      "source": "rwd-exim-010/Indian-Bill-of-Entry",
+      "text": "The Indian Bill of Entry for case RWD-EXIM-010 is marked Prior Bill and displays assessment value and duty payable. The extracted pages do not establish final payment or out-of-charge.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
     }
   ]
 }
