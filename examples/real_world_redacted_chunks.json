@@ -377,6 +377,38 @@
       "sensitivity": "normal",
       "provenance": "redacted-real-source-derived",
       "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd011-invoice-reconcile",
+      "source": "rwd-exim-011/invoice-packing-truck-and-CoO",
+      "text": "Case RWD-EXIM-011 is a November 2022 wheat-bran shipment. The transformed invoice, packing list, truck receipt and FIEO non-preferential certificate of origin agree on 1,798 bags, 44.950 metric tonnes net, 45.1298 metric tonnes gross and invoice total 2,786.90 USD. The truck receipt supplied is marked NON-NEGOTIABLE COPY, while the documentary credit requires the original plus three non-negotiable copies.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd011-radiation-lc",
+      "source": "rwd-exim-011/LC-and-radiation-certificate",
+      "text": "The documentary credit in case RWD-EXIM-011 requires Cs-137 to be less than 50 Bq per kg. Radiation certificate 115827 says only 'not above 50 BQ per KG' and does not state an actual measured result. The certificate therefore does not demonstrate the strict less-than requirement.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd011-same-issuer",
+      "source": "rwd-exim-011/sanitary-certificates",
+      "text": "Phytosanitary certificate 115826, radiation certificate 115827 and health certificate 115828 for case RWD-EXIM-011 are all signed by the same named private engineer/surveyor and display licence SLA 48632. The LC asks for government, approved or competent authorities. The inspected packet does not independently establish that this issuer is accepted for each certificate type.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd011-authorization",
+      "source": "rwd-exim-011/export-authorization-ledger",
+      "text": "Case RWD-EXIM-011 invoice prints export authorization total 500.000 MT, used 230.068 MT and balance 269.936 MT. Total minus used calculates to 269.932 MT, leaving a 0.004 MT difference in the original record (0.002 MT in the transformed public fixture). Reconcile against the issuing authority ledger.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
     }
   ]
 }
