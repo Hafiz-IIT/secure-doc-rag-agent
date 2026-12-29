@@ -1041,6 +1041,22 @@
       "sensitivity": "normal",
       "provenance": "redacted-real-source-derived",
       "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd047-near-full-lc0238-invoice028",
+      "source": "rwd-exim-047/2024-06-lc0238-invoice028",
+      "text": "RWD-EXIM-047: Bank-issued MT700 and PI /2 specify 150,000 kg/USD 50,250 at USD 0.330/kg goods plus USD 0.005/kg freight. Invoice 028 records 147,002 kg/USD 49,245.67, leaving 2,998 kg/USD 1,004.33. Invoice value exactly matches USD 0.335/kg. Final bank negotiation and customs release not asserted.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd048-near-full-lc0236-two-invoices",
+      "source": "rwd-exim-048/2024-06-lc0236-invoices027-031",
+      "text": "RWD-EXIM-048: Bank-issued MT700 and PI /1 specify 150,000 kg/USD 50,250 at USD 0.330/kg goods plus USD 0.005/kg freight. Invoice 027 (72,002 kg/USD 24,120.67) and 031 (75,000 kg/USD 25,125) total 147,002 kg/USD 49,245.67, leaving 2,998 kg/USD 1,004.33. Both values reconcile. Final bank negotiation and customs release not asserted.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
     }
   ]
 }
