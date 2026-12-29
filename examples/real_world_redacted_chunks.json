@@ -1073,6 +1073,14 @@
       "sensitivity": "normal",
       "provenance": "redacted-real-source-derived",
       "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd051-lc2036-mt707-shipment-date-extension",
+      "source": "rwd-exim-051/2025-12-lc2036-invoices009-011-amendment",
+      "text": "RWD-EXIM-051: Bank-issued MT700 LC 086325012036 and PI /2 specify 150,000 kg/USD 39,750 at goods USD 0.260/kg plus freight USD 0.005/kg. Invoice 009 (75,000 kg/USD 19,875) and 011 (69,810 kg/USD 18,499.65) total 144,810 kg/USD 38,374.65, leaving 5,190 kg/USD 1,375.35. Original latest shipment date 13-Jan-2026; MT707 Amendment 01 dated 09-Feb extends latest shipment to 23-Feb and expiry to 16-Mar, so invoice 011 dated 15-Feb is within amended window. Always use latest authenticated amendment, not only original LC date. Correction message field extraction and final bank presentation still open.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
     }
   ]
 }
