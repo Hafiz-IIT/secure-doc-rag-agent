@@ -59,6 +59,10 @@ This repository is an inspectable retrieval prototype, not a production secure-R
 
 Do not load real confidential customer documents into this prototype as though it were a hardened production environment.
 
+## Redacted real-world evidence retrieval fixtures
+
+The repository now includes a transformed, redacted evidence-chunk set from four inspected EXIM packets. Tests check that retrieval preserves both sides of a conflicting LC reference, does not turn “not above 50” into “less than 50”, reports an undisclosed measured value as undisclosed, and does not infer physical cargo observations from documents. See [`examples/real_world_redacted_chunks.json`](examples/real_world_redacted_chunks.json). These are research fixtures, not raw customer documents; do not ingest the original confidential PDFs into this prototype.
+
 ## Boundary
 
 This is a controlled retrieval prototype—not a production enterprise RAG platform and not a claim of secure handling of arbitrary confidential data.
