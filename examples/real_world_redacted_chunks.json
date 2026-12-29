@@ -449,6 +449,38 @@
       "sensitivity": "normal",
       "provenance": "redacted-real-source-derived",
       "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd013-invoice-reconcile",
+      "source": "rwd-exim-013/invoice-packing-truck-and-PI",
+      "text": "Case RWD-EXIM-013 is a May 2026 wheat-bran shipment under invoice MEC/003/2026-27. Invoice, packing list and truck receipt agree on 1,640 bags, net 82,000 kg, gross 82,164 kg, goods USD 22,960 at USD 0.280/kg, freight USD 410 at USD 0.005/kg and total USD 23,370. The proforma invoice and documentary credit agree on USD 0.280/kg goods and USD 0.005/kg freight.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd013-authorization-validity",
+      "source": "rwd-exim-013/invoice-and-related-DGFT-license",
+      "text": "Invoice MEC/003/2026-27 dated 21-May-2026 claims DGFT authorization 0151027798 is valid through 07-Sep-2026. The original authorization and amendment supplied with related invoice 002 in case RWD-EXIM-012 show validity through 07-Mar-2026; the amendment adds buyers but does not extend validity. Obtain the official electronic authorization and verify its UDIN.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd013-authorization-sequence",
+      "source": "rwd-exim-013/adjacent-invoice-authorization-usage",
+      "text": "For case RWD-EXIM-013, invoice 003 states authorization usage 416.050 MT, compared with 334.150 MT on related invoice 002 dated 18-May-2026. The increase is 81.900 MT while invoice 003 is 82.000 MT. The current invoice's total 1,000.000 MT less used 416.050 MT equals the printed balance 583.950 MT. The earlier invoice 002 balance did not arithmetically reconcile, and no intervening ledger entry was located in the targeted search; obtain the full official DGFT ledger before deciding.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd013-packet-scope",
+      "source": "rwd-exim-013/email-and-LC-document-list",
+      "text": "The 21-May-2026 email for case RWD-EXIM-013 describes the attachments as a customs-clearance set. The inspected attachments do not include the LC-required certificate of origin, insurance advice, phytosanitary, radiation and health certificates, customs-passed export/import evidence, or bag/packing/truck-operator certificates. They are not observed in this packet; their absence from the wider transaction is not established.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
     }
   ]
 }
