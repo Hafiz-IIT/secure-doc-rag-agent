@@ -349,5 +349,24 @@ class RealWorldEvidenceRetrievalTests(unittest.TestCase):
         self.assertIn("not independently verified", draft.answer)
 
 
+    def test_2026_vama_invoice_and_MT700_agreement_is_retrievable(self):
+        draft = extractive_draft(self.rag, "RWD-EXIM-024 VAMA invoice MT700 wheat bran 22503.3 kg rates", min_hits=1)
+        self.assertTrue(draft.sufficient_evidence)
+        self.assertIn("agree on the LC identity", draft.answer)
+        self.assertIn("Invoice arithmetic reconciles", draft.answer)
+
+    def test_2026_vama_packing_list_OCR_candidates_remain_unconfirmed(self):
+        draft = extractive_draft(self.rag, "RWD-EXIM-024 packing list OCR LC reference buyer BIN candidate conflict", min_hits=1)
+        self.assertTrue(draft.sufficient_evidence)
+        self.assertIn("OCR candidate conflicts only", draft.answer)
+        self.assertIn("must not be treated as confirmed", draft.answer)
+
+    def test_2026_vama_missing_packet_documents_are_not_global_absence(self):
+        draft = extractive_draft(self.rag, "RWD-EXIM-024 MT700 certificate of origin insurance shipment advice phytosanitary radiation health fumigation", min_hits=1)
+        self.assertTrue(draft.sufficient_evidence)
+        self.assertIn("not observed in the retrieved customs-clearance packet", draft.answer)
+        self.assertIn("does not prove they are absent elsewhere", draft.answer)
+
+
 if __name__ == "__main__":
     unittest.main()
