@@ -281,6 +281,62 @@
       "sensitivity": "normal",
       "provenance": "redacted-real-source-derived",
       "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd008-153d",
+      "source": "rwd-exim-008/invoice-153D-and-export-checklist",
+      "text": "Invoice 153D in case RWD-EXIM-008 declares 99.90 metric tonnes, 2,700 bags and transformed gross weight 50.0175 metric tonnes. Five vehicle checklist entries total 2,700 packets but their gross weights sum to 50.025 metric tonnes, a 7.5 kg transformed difference from the invoice gross weight.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd008-153e",
+      "source": "rwd-exim-008/invoice-153E-and-export-checklist",
+      "text": "Invoice 153E in case RWD-EXIM-008 declares 36.445 metric tonnes and 985 bags. Two checklist vehicle entries record 490 and 495 packets and gross weights that sum to the transformed invoice gross weight of 18.247 metric tonnes.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd008-153c-mismatch",
+      "source": "rwd-exim-008/email-subject-and-RODTEP-list",
+      "text": "The email subject says invoice 153C but its attached four-page PDF is invoice 153E. A separate 20 December 2021 RODTEP pending list identifies invoice 153C under a different shipping bill SB-5993591. The original invoice 153C packet was not found in the targeted search.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd008-rodtep",
+      "source": "rwd-exim-008/RODTEP-pending-list",
+      "text": "The 20 December 2021 RODTEP pending list marks invoices 153C, 153D and 153E as Pending With Customs. This is a dated historical snapshot, not a claim about current status.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd009-155c",
+      "source": "rwd-exim-009/invoice-155C-and-checklist",
+      "text": "Invoice 155C in case RWD-EXIM-009 records transformed net weight 105.15 metric tonnes, 4,145 packages and invoice total 6,729.60 USD. The attached export checklist is page 1 of 2 and does not include the full vehicle/package total.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd009-155d",
+      "source": "rwd-exim-009/invoice-155D-and-checklist",
+      "text": "Invoice 155D in case RWD-EXIM-009 records transformed net weight 71.845 metric tonnes, 2,910 packages and invoice total 4,598.08 USD. The attached export checklist is page 1 of 2 and does not include the full vehicle/package total.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd009-credit",
+      "source": "rwd-exim-009/documentary-credit-reference",
+      "text": "Invoices 155C and 155D both reference documentary credit DC 0905201010781 dated 8 November 2021, but the bank-issued credit and amendments were not attached. Aggregate credit utilization cannot be determined from the inspected packet.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
     }
   ]
 }
