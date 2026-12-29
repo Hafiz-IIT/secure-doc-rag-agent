@@ -797,7 +797,7 @@
     {
       "chunk_id": "rwd025-duplicate-invoice",
       "source": "rwd-exim-025/two-commercial-invoices",
-      "text": "Case RWD-EXIM-025 contains two distinct AYAZ wheat-bran shipment packets dated 10-Sep-2025 and 11-Sep-2025. Both commercial invoices use invoice number INV-ALPHA-021, but differ in quantity, value, LC number, issuing bank and proforma-invoice suffix. The available packet confirms an invoice-identifier collision; it does not establish whether one invoice was renumbered, reissued or incorrectly duplicated.",
+      "text": "Case RWD-EXIM-025 contains two distinct Buyer-A wheat-bran shipment packets dated 10-Sep-2025 and 11-Sep-2025. Both commercial invoices use invoice number INV-ALPHA-021, but differ in quantity, value, LC number, issuing bank and proforma-invoice suffix. The available packet confirms an invoice-identifier collision; it does not establish whether one invoice was renumbered, reissued or incorrectly duplicated.",
       "sensitivity": "normal",
       "provenance": "redacted-real-source-derived",
       "tenant_id": "default"
