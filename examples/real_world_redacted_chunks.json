@@ -1105,6 +1105,14 @@
       "sensitivity": "normal",
       "provenance": "redacted-real-source-derived",
       "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd055-lc0561-near-quantity-tolerance-ceiling",
+      "source": "rwd-exim-055/2025-04-lc0561-invoices004-005-016",
+      "text": "RWD-EXIM-055: Bank-issued MT700 LC 086325010561 and PI /2 specify 200,000 kg/USD 65,000 at FCA goods USD 0.320/kg plus freight USD 0.005/kg, with ±10% tolerance. Invoice 004 (96,052 kg/USD 31,216.90), 005 (50,024 kg/USD 16,257.80) and 016 (73,889 kg/USD 24,013.92) total 219,965 kg/USD 65,488.62, within +10% ceilings 220,000 kg/USD 71,500 by only 35 kg quantity. Invoice values match. LC correction message dated 09-Apr is listed in packet but not fully field-extracted; verify complete drawing ledger and final presentation.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
     }
   ]
 }
