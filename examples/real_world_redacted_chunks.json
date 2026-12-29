@@ -1025,6 +1025,14 @@
       "sensitivity": "normal",
       "provenance": "redacted-real-source-derived",
       "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd045-near-full-lc-invoice-number-mismatch",
+      "source": "rwd-exim-045/2024-06-lc0256-partial-shipments",
+      "text": "RWD-EXIM-045: Bank-issued LC 094024010256 and PI /8 specify 150,000 kg/USD 50,250 at USD 0.330/kg goods plus USD 0.005/kg freight. Invoice 045 (60,014 kg/USD 20,104.69), 046 (45,150 kg/USD 15,125.25) and 049 (42,650 kg/USD 14,287.75) total 147,814 kg/USD 49,517.69, leaving 2,186 kg/USD 732.31. Invoice 045 email subject identifies 045 but body references MEC/044/2024-25; value matches LC rate but invoice number needs confirmation.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
     }
   ]
 }
