@@ -889,6 +889,14 @@
       "sensitivity": "normal",
       "provenance": "redacted-real-source-derived",
       "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd029-four-partial-lc-pi-reconcile",
+      "source": "rwd-exim-029/2024-08-four-partial-shipments-mt700-pi",
+      "text": "RWD-EXIM-029 is a positive partial-shipment control case. Four distinct invoice records under one retrieved bank MT700 and PI total 299,972 kg and USD 89,991.60 against a 300,000 kg / USD 90,000 credit and PI. The MT700 and PI specify wheat bran at USD 0.295/kg plus USD 0.005/kg freight. All four invoice email values reconcile to their stated quantities and rates. The residual allocation is 28 kg and USD 8.40. This is document-supported reconciliation in the inspected mailbox scope, not proof of final bank payment, customs completion or independent gold-label adjudication.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
     }
   ]
 }
