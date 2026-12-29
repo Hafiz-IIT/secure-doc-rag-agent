@@ -521,6 +521,38 @@
       "sensitivity": "normal",
       "provenance": "redacted-real-source-derived",
       "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd015-invoice-reconcile",
+      "source": "rwd-exim-015/invoice-packing-truck-and-PI",
+      "text": "Case RWD-EXIM-015 is a November 2026 chick pea bran shipment under invoice TOGE/003/2026-27. Invoice, packing list, truck receipt and PI agree on 2,400 bags × 25 kg, 60,000 kg net, 60,240 kg gross, goods USD 25,800 at USD 0.430/kg, freight USD 300 at USD 0.005/kg and total USD 26,100. The LC 093126010527 also specifies 60,000 kg and USD 26,100.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd015-pi-reference",
+      "source": "rwd-exim-015/truck-receipt-and-proforma-reference",
+      "text": "Truck receipt 212714 for case RWD-EXIM-015 says the goods are as per proforma invoice TOGE/P/013/26-27 dated 19-Nov-2026. The commercial invoice is TOGE/003/2026-27 dated 26-Nov-2026. The truck receipt references the proforma invoice, not the commercial invoice; this is not an invoice-number conflict.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd015-original-truck-receipt",
+      "source": "rwd-exim-015/LC-and-truck-receipt",
+      "text": "The LC 093126010527 requires the original truck receipt drawn or endorsed to National Bank Limited and marked freight prepaid. The attached truck receipt 212714 dated 26-Nov-2026 is marked NON-NEGOTIABLE COPY and FREIGHT PREPAID. The original is not observed in this customs-clearance packet.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd015-lc-documents",
+      "source": "rwd-exim-015/LC-document-requirements-and-packet-scope",
+      "text": "The LC for case RWD-EXIM-015 requires a chamber certificate of origin, insurance shipment advice, competent-authority phytosanitary certificate, Cs-137 test below 50 Bq/kg, competent-authority health and fumigation certificates, beneficiary quantity/quality certificate, courier receipt, customs-passed export/import evidence, truck-operator approval and package marking evidence. These are not present in the inspected customs-clearance email packet; their absence from the full transaction is not established.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
     }
   ]
 }
