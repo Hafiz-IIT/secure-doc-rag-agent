@@ -119,6 +119,19 @@ class RealWorldEvidenceRetrievalTests(unittest.TestCase):
         self.assertIn("DRAFT", origin.answer)
         self.assertIn("final issued certificate was not observed", origin.answer)
 
+    def test_2026_ayaz_authorization_validity_conflicts_with_invoice(self):
+        draft = extractive_draft(self.rag, "DGFT authorization 0151027798 validity 07 March 2026 invoice 18 May 2026 claims September 2026", min_hits=1)
+        self.assertTrue(draft.sufficient_evidence)
+        self.assertIn("07-Mar-2026", draft.answer)
+        self.assertIn("18-May-2026", draft.answer)
+        self.assertIn("does not extend validity", draft.answer)
+
+    def test_2026_ayaz_authorization_balance_arithmetic_gap(self):
+        draft = extractive_draft(self.rag, "authorization 1000 MT used 334.150 balance 565.990", min_hits=1)
+        self.assertTrue(draft.sufficient_evidence)
+        self.assertIn("665.850", draft.answer)
+        self.assertIn("99.860", draft.answer)
+
     def test_2022_ayaz_radiation_certificate_does_not_prove_strict_lc_limit(self):
         draft = extractive_draft(self.rag, "LC less than 50 Bq radiation certificate not above 50 measured result", min_hits=1)
         self.assertTrue(draft.sufficient_evidence)
