@@ -945,6 +945,14 @@
       "sensitivity": "normal",
       "provenance": "redacted-real-source-derived",
       "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd036-workbook-lc-truck-template-conflicts",
+      "source": "rwd-exim-036/2024-12-invoice120-xlsx-and-truck-docx",
+      "text": "RWD-EXIM-036 is a multi-sheet document-assembly consistency case. In the same 11-sheet invoice-120 workbook, the LC tab identifies LC 086324012162 dated 22-Dec-2024, while invoice and primary packing-list tabs identify LC 086324012204 dated 29-Dec-2024. Another packing-list tab identifies a different exporter while retaining the same invoice number, quantity and value. Two truck-receipt sheet variants conflict on bank branch and notify party; one references legacy LC 086324010632 and PI MEC/P/022/23-24/16. Four cached spreadsheet errors are verified: LC!BC11 #DIV/0!, PACKING LIST!E39 #REF!, T.R.1!BL29 #REF!, T.R.1!BL30 #REF!. Invoice 115's email checklist names five documents but the retrieved attachment manifest has only three. These are document package inconsistencies, not proof of fraud or bank rejection. Obtain bank-issued active LC, exporter-of-record confirmation and signed final truck receipt.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
     }
   ]
 }
