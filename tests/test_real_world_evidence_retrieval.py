@@ -119,6 +119,13 @@ class RealWorldEvidenceRetrievalTests(unittest.TestCase):
         self.assertIn("DRAFT", origin.answer)
         self.assertIn("final issued certificate was not observed", origin.answer)
 
+    def test_2026_ayaz_invoice003_authorization_sequence_is_scoped(self):
+        draft = extractive_draft(self.rag, "invoice 003 used quantity 416.050 previous invoice 002 334.150 shipment 82.000", min_hits=1)
+        self.assertTrue(draft.sufficient_evidence)
+        self.assertIn("81.900 MT", draft.answer)
+        self.assertIn("82.000 MT", draft.answer)
+        self.assertIn("obtain the full official DGFT ledger", draft.answer)
+
     def test_2026_ayaz_authorization_validity_conflicts_with_invoice(self):
         draft = extractive_draft(self.rag, "DGFT authorization 0151027798 validity 07 March 2026 invoice 18 May 2026 claims September 2026", min_hits=1)
         self.assertTrue(draft.sufficient_evidence)
