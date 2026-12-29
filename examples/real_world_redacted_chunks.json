@@ -1097,6 +1097,14 @@
       "sensitivity": "normal",
       "provenance": "redacted-real-source-derived",
       "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd054-lc0510-five-invoices-tolerance",
+      "source": "rwd-exim-054/2025-03-lc0510-invoices010-011-011a-002-003",
+      "text": "RWD-EXIM-054: Bank-issued MT700 LC 086325010510 and PI /1 specify 500,000 kg/USD 150,000 at USD 0.295/kg goods plus USD 0.005/kg freight, with ±10% tolerance. Invoice 010 (98,000 kg/USD 29,400), 011 (50,024 kg/USD 15,007.20), 011A (27,920 kg/USD 8,376), 002 (200,096 kg/USD 60,028.80) and 003 (138,350 kg/USD 41,505) total 514,390 kg/USD 154,317, within +10% ceilings 550,000 kg/USD 165,000. Invoice 011 and 011A are distinct same-day packets. Verify full bank drawing ledger and attachment mapping.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
     }
   ]
 }
