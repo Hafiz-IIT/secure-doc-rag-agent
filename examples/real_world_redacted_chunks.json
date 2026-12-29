@@ -553,6 +553,38 @@
       "sensitivity": "normal",
       "provenance": "redacted-real-source-derived",
       "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd016-invoice-reconcile",
+      "source": "rwd-exim-016/invoice-packing-truck-and-PI",
+      "text": "Case RWD-EXIM-016 is a December 2025 AYAZ wheat-bran partial shipment under invoice MEC/009/2025-26. Invoice, packing list and truck receipt agree on 1,500 bags, net 75,000 kg, gross 75,150 kg, goods USD 19,500 at USD 0.260/kg, freight USD 375 at USD 0.005/kg and total USD 19,875. The PI and LC allow a 150,000 kg partial-shipment credit at the same rates.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd016-swift-correction",
+      "source": "rwd-exim-016/MT700-and-FIN799-correction",
+      "text": "The original MT700 for LC 086325012036 dated 07-Dec-2025 contained the date 22-Nov-2025 in field 45A. A SWIFT FIN799 correction dated 09-Dec-2025 explicitly instructs deletion of 'DATE: 22/11/2025' from field 45A and has a network ACK. Preserve the original MT700 and correction together; do not treat the deleted date as an active term.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd016-license-validity",
+      "source": "rwd-exim-016/invoice-and-DGFT-authorization",
+      "text": "Invoice MEC/009/2025-26 dated 09-Dec-2025 cites DGFT authorization 0151027798 dated 07-Sep-2025 and valid through 07-Mar-2026. The printed authorization quantity is 1,000 MT, used 178 MT and balance 822 MT; the figures reconcile and the invoice date is within the stated validity.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd016-original-truck-receipt",
+      "source": "rwd-exim-016/LC-and-truck-receipt",
+      "text": "The LC for case RWD-EXIM-016 requires an original truck receipt plus three non-negotiable copies, marked freight prepaid and consigned to the issuing bank. The attached receipt 225132 dated 09-Dec-2025 is marked NON-NEGOTIABLE COPY and FREIGHT PREPAID; the original and complete set are not observed in the customs-clearance packet.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
     }
   ]
 }
