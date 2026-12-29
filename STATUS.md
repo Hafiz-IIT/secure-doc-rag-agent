@@ -12,8 +12,8 @@
 - positive-integer validation for top_k, min_hits and max_snippets
 - minimum-hit sufficiency gate
 - extractive citation-preserving response layer
-- 108 redacted evidence chunks across 27 cross-referenced real-source case records; no raw PDFs committed
-- 99 tests passed in GitHub Actions run 52605817556
+- 109 redacted evidence chunks across 27 cross-referenced real-source case records; no raw PDFs committed
+- 101 tests passed in GitHub Actions run 52607386696
 - tests + GitHub Actions CI
 
 ## Security boundary
