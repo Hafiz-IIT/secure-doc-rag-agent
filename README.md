@@ -61,11 +61,11 @@ Do not load real confidential customer documents into this prototype as though i
 
 ## Redacted real-world evidence retrieval fixtures
 
-The repository now includes a transformed, redacted evidence-chunk set from five inspected EXIM packets. Tests check that retrieval preserves both sides of a conflicting LC reference, does not turn “not above 50” into “less than 50”, reports an undisclosed measured value as undisclosed, and does not infer physical cargo observations from documents. See [`examples/real_world_redacted_chunks.json`](examples/real_world_redacted_chunks.json). These are research fixtures, not raw customer documents; do not ingest the original confidential PDFs into this prototype.
+The repository now includes transformed, redacted evidence chunks from 18 case fixtures spanning 2021–2026. Tests cover cross-document weight and invoice arithmetic, conflicting LC references, stale workbook tabs, unsigned certificates, missing original transport documents, SWIFT corrections, DGFT authorization validity and cumulative usage, and strict radiation-threshold wording. The source PDFs remain private; these are document-supported evidence fixtures, not raw customer records or independently adjudicated gold labels. See [`examples/real_world_redacted_chunks.json`](examples/real_world_redacted_chunks.json). Do not ingest original confidential PDFs into this prototype.
 
 ## 2021–2022 multi-shipment LC evidence
 
-The real-world retrieval fixtures now include a three-partial-shipment wheat-bran LC series. Tests verify aggregate quantity/value reconciliation while preserving missing originals, draft-only origin certificates, unverified phytosanitary issuer authority and partial customs-record coverage. The additional radiation certificate is explicitly treated as not required by the reviewed credit. See [`examples/real_world_redacted_chunks.json`](examples/real_world_redacted_chunks.json).
+The fixtures also preserve linked shipment sequences where cumulative authorization usage advances exactly by a preceding shipment quantity, alongside cases where authorization arithmetic or validity claims do not reconcile. Missing documents are scoped to the inspected email packet rather than asserted absent from the entire transaction.
 
 ## Boundary
 
