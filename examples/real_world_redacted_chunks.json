@@ -161,6 +161,22 @@
       "sensitivity": "normal",
       "provenance": "redacted-real-source-derived",
       "tenant_id": "demo"
+    },
+    {
+      "chunk_id": "rwd005-invoice067",
+      "source": "rwd-exim-005/invoice-067-and-customs-LEO",
+      "text": "The later invoice 067 in the November–December 2022 series records 26.381 metric tonnes, 713 bags, and a transformed cumulative DGFT authorization usage of 2,588.310 metric tonnes before this shipment. The preceding invoice 066 records 2,561.929 metric tonnes used; the increase is exactly 26.381 metric tonnes. The corresponding customs record identifies invoice 067 and shipping bill SB-067.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "demo"
+    },
+    {
+      "chunk_id": "rwd005-authorization-outlier-detail",
+      "source": "rwd-exim-005/authorization-ledger",
+      "text": "Across invoices 063–067, the cumulative authorization figures printed on successive invoices generally roll forward by the preceding shipment quantity. Invoice 065 is 0.29 transformed metric tonnes above the value implied by invoice 064 plus invoice 064's shipment. Invoice 066 then matches the expected value computed from invoice 064 plus shipments 064 and 065, and invoice 067 increases by exactly invoice 066's shipment quantity. The 0.29 discrepancy remains unexplained; it must not be silently corrected or assigned a cause.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "demo"
     }
   ]
 }
