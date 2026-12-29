@@ -993,6 +993,14 @@
       "sensitivity": "normal",
       "provenance": "redacted-real-source-derived",
       "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd042-chickpea-bran-lc-document-checklist",
+      "source": "rwd-exim-042/2026-11-muddassir-lc-invoice-pi",
+      "text": "RWD-EXIM-042: Bank-ACKed MT700, PI, invoice and packing list reconcile to 60,000 kg/USD 26,100 for chick pea bran at USD 0.430/kg goods plus USD 0.005/kg freight. 2,400 bags × 25 kg = 60,000 kg; gross weight 60,240 kg. The truck receipt attached to the customs email is marked NON-NEGOTIABLE COPY, while the LC requires an original drawn or endorsed to the issuing bank. The customs email attachment list has five documents; the LC also requires origin, insurance advice, phytosanitary, radiation, health, fumigation, courier and bank-intimation evidence. These are absent from this single email manifest, not proven absent from final presentation.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
     }
   ]
 }
