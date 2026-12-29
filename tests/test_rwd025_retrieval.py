@@ -1,0 +1,26 @@
+import unittest
+from test_real_world_evidence_retrieval import extractive_draft
+
+
+class Rwd025RetrievalTests(unittest.TestCase):
+    def test_duplicate_invoice_identifier_collision(self):
+        draft = extractive_draft(self.rag, "RWD-EXIM-025 invoice TOGE/021/2025-26 two different shipments", min_hits=1)
+        self.assertTrue(draft.sufficient_evidence)
+        self.assertIn("invoice-identifier collision", draft.answer)
+        self.assertIn("does not establish", draft.answer)
+
+    def test_duplicate_truck_receipt_and_non_negotiable_copies(self):
+        draft = extractive_draft(self.rag, "RWD-EXIM-025 truck receipt 225115 NON-NEGOTIABLE COPY full clean receipt set", min_hits=1)
+        self.assertTrue(draft.sufficient_evidence)
+        self.assertIn("Both are visibly marked NON-NEGOTIABLE COPY", draft.answer)
+        self.assertIn("do not establish compliant full presentation", draft.answer)
+
+    def test_authorization_usage_conflict(self):
+        draft = extractive_draft(self.rag, "RWD-EXIM-025 authorization 0151027802 cumulative usage issue date conflict", min_hits=1)
+        self.assertTrue(draft.sufficient_evidence)
+        self.assertIn("372.984 MT", draft.answer)
+        self.assertIn("remain unresolved", draft.answer)
+
+
+if __name__ == "__main__":
+    unittest.main()
