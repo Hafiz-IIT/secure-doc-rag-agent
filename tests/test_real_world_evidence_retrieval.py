@@ -119,6 +119,18 @@ class RealWorldEvidenceRetrievalTests(unittest.TestCase):
         self.assertIn("DRAFT", origin.answer)
         self.assertIn("final issued certificate was not observed", origin.answer)
 
+    def test_2023_ayaz_invoice_and_authenticated_LC_reconcile(self):
+        draft = extractive_draft(self.rag, "RWD-EXIM-022 invoice EXP/22/80 LC 086323010489 33966 34000 partial shipments", min_hits=1)
+        self.assertTrue(draft.sufficient_evidence)
+        self.assertIn("USD 33,966", draft.answer)
+        self.assertIn("allows partial shipments", draft.answer)
+
+    def test_2023_ayaz_bilty_copy_matches_but_final_presentation_open(self):
+        draft = extractive_draft(self.rag, "RWD-EXIM-022 transport receipt 7561 consignee copy freight prepaid 99900 100035", min_hits=1)
+        self.assertTrue(draft.sufficient_evidence)
+        self.assertIn("consignee copy", draft.answer)
+        self.assertIn("final bank presentation set has not been reviewed", draft.answer)
+
     def test_2022_ayaz_invoice_and_LEO_gross_weight_match(self):
         draft = extractive_draft(self.rag, "RWD-EXIM-020 invoice LEO 6478820 1918 packages 71349.6 kg gross", min_hits=1)
         self.assertTrue(draft.sufficient_evidence)
