@@ -119,6 +119,20 @@ class RealWorldEvidenceRetrievalTests(unittest.TestCase):
         self.assertIn("DRAFT", origin.answer)
         self.assertIn("final issued certificate was not observed", origin.answer)
 
+    def test_2022_ayaz_radiation_certificate_does_not_prove_strict_lc_limit(self):
+        draft = extractive_draft(self.rag, "LC less than 50 Bq radiation certificate not above 50 measured result", min_hits=1)
+        self.assertTrue(draft.sufficient_evidence)
+        self.assertIn("less than 50", draft.answer)
+        self.assertIn("not above 50", draft.answer)
+        self.assertIn("does not demonstrate", draft.answer)
+
+    def test_2022_ayaz_three_certificates_share_same_issuer(self):
+        draft = extractive_draft(self.rag, "phytosanitary radiation health certificates same engineer issuer SLA 48632", min_hits=1)
+        self.assertTrue(draft.sufficient_evidence)
+        self.assertIn("115826", draft.answer)
+        self.assertIn("115827", draft.answer)
+        self.assertIn("115828", draft.answer)
+
     def test_2023_janata_jute_safta_reference_mismatch_is_retrieved(self):
         draft = extractive_draft(self.rag, "SAFTA certificate reference 11731 BOE Info Type 11734", min_hits=1)
         self.assertTrue(draft.sufficient_evidence)
