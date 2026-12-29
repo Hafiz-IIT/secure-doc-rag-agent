@@ -119,6 +119,18 @@ class RealWorldEvidenceRetrievalTests(unittest.TestCase):
         self.assertIn("DRAFT", origin.answer)
         self.assertIn("final issued certificate was not observed", origin.answer)
 
+    def test_2021_ayaz_draft_coo_wrong_invoice_and_quantity(self):
+        draft = extractive_draft(self.rag, "RWD-EXIM-019 draft certificate of origin GTE/005 GTE/007 59.385 59.940 1605 1620", min_hits=1)
+        self.assertTrue(draft.sufficient_evidence)
+        self.assertIn("marked DRAFT", draft.answer)
+        self.assertIn("not consistent with the shipment documents", draft.answer)
+
+    def test_2021_ayaz_supporting_certificates_match_but_do_not_cure_coo(self):
+        draft = extractive_draft(self.rag, "RWD-EXIM-019 phytosanitary radiation fumigation certificates Cs-134 Cs-137", min_hits=1)
+        self.assertTrue(draft.sufficient_evidence)
+        self.assertIn("below 10 Bq/kg", draft.answer)
+        self.assertIn("do not cure the mismatching draft certificate", draft.answer)
+
     def test_2024_ayaz_invoice_and_LC_tab_reference_conflict(self):
         draft = extractive_draft(self.rag, "RWD-EXIM-017 invoice LC 086324012204 worksheet 086324012162 mismatch", min_hits=1)
         self.assertTrue(draft.sufficient_evidence)
