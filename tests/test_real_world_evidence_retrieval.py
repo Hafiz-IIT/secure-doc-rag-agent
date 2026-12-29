@@ -119,6 +119,18 @@ class RealWorldEvidenceRetrievalTests(unittest.TestCase):
         self.assertIn("DRAFT", origin.answer)
         self.assertIn("final issued certificate was not observed", origin.answer)
 
+    def test_2022_ayaz_invoice_and_LEO_gross_weight_match(self):
+        draft = extractive_draft(self.rag, "RWD-EXIM-020 invoice LEO 6478820 1918 packages 71349.6 kg gross", min_hits=1)
+        self.assertTrue(draft.sufficient_evidence)
+        self.assertIn("agree on 1,918 packages", draft.answer)
+        self.assertIn("71,349.6 kg", draft.answer)
+
+    def test_2022_ayaz_five_truck_allocations_sum_to_LEO(self):
+        draft = extractive_draft(self.rag, "RWD-EXIM-021 five truck checklist 3081 packages 114613.2 kg", min_hits=1)
+        self.assertTrue(draft.sufficient_evidence)
+        self.assertIn("allocations sum exactly", draft.answer)
+        self.assertIn("Individual vehicle receipts are not included", draft.answer)
+
     def test_2021_ayaz_draft_coo_wrong_invoice_and_quantity(self):
         draft = extractive_draft(self.rag, "RWD-EXIM-019 draft certificate of origin GTE/005 GTE/007 59.385 59.940 1605 1620", min_hits=1)
         self.assertTrue(draft.sufficient_evidence)
