@@ -103,6 +103,27 @@ class RealWorldEvidenceRetrievalTests(unittest.TestCase):
         self.assertIn("0.29", outlier.answer)
         self.assertIn("must not be silently corrected", outlier.answer)
 
+    def test_2021_three_shipments_reconcile_to_one_lc(self):
+        draft = extractive_draft(self.rag, "three partial shipments aggregate quantity and invoice value LC", min_hits=1)
+        self.assertTrue(draft.sufficient_evidence)
+        self.assertIn("99.6625 metric tonnes", draft.answer)
+        self.assertIn("6,179.075 USD", draft.answer)
+        self.assertIn("within the credit limits", draft.answer)
+
+    def test_2021_original_receipts_and_final_origin_are_not_assumed(self):
+        receipt = extractive_draft(self.rag, "original clean truck receipts non-negotiable copy", min_hits=1)
+        self.assertTrue(receipt.sufficient_evidence)
+        self.assertIn("NON-NEGOTIABLE COPY", receipt.answer)
+        origin = extractive_draft(self.rag, "final issued certificate of origin draft", min_hits=1)
+        self.assertTrue(origin.sufficient_evidence)
+        self.assertIn("DRAFT", origin.answer)
+        self.assertIn("final issued certificate was not observed", origin.answer)
+
+    def test_2021_customs_record_coverage_is_partial(self):
+        draft = extractive_draft(self.rag, "customs LEO invoices 006 007 missing invoice 005", min_hits=1)
+        self.assertTrue(draft.sufficient_evidence)
+        self.assertIn("invoice 005 was not found", draft.answer)
+
     def test_2022_customs_leo_is_not_claimed_cryptographically_verified(self):
         draft = extractive_draft(self.rag, "customs LEO official digital signature", min_hits=1)
         self.assertTrue(draft.sufficient_evidence)
