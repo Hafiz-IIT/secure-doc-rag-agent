@@ -119,6 +119,17 @@ class RealWorldEvidenceRetrievalTests(unittest.TestCase):
         self.assertIn("DRAFT", origin.answer)
         self.assertIn("final issued certificate was not observed", origin.answer)
 
+    def test_2024_ayaz_invoice_and_LC_tab_reference_conflict(self):
+        draft = extractive_draft(self.rag, "RWD-EXIM-017 invoice LC 086324012204 worksheet 086324012162 mismatch", min_hits=1)
+        self.assertTrue(draft.sufficient_evidence)
+        self.assertIn("different credit references", draft.answer)
+        self.assertIn("bank-issued MT700", draft.answer)
+
+    def test_2024_ayaz_stale_transport_template_references(self):
+        draft = extractive_draft(self.rag, "RWD-EXIM-017 truck receipt prior PI 12-Oct-2023 LC 31-Mar-2024 97500", min_hits=1)
+        self.assertTrue(draft.sufficient_evidence)
+        self.assertIn("inconsistent with the current", draft.answer)
+
     def test_2025_ayaz_fin799_correction_deletes_erroneous_field45a_date(self):
         draft = extractive_draft(self.rag, "LC 086325012036 FIN799 correction delete DATE 22/11/2025 field 45A", min_hits=1)
         self.assertTrue(draft.sufficient_evidence)
