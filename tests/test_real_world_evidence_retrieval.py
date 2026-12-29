@@ -119,6 +119,19 @@ class RealWorldEvidenceRetrievalTests(unittest.TestCase):
         self.assertIn("DRAFT", origin.answer)
         self.assertIn("final issued certificate was not observed", origin.answer)
 
+    def test_2026_muddassir_truck_receipt_pi_reference_is_not_invoice_conflict(self):
+        draft = extractive_draft(self.rag, "truck receipt 212714 proforma invoice TOGE/P/013/26-27 commercial invoice TOGE/003/2026-27", min_hits=1)
+        self.assertTrue(draft.sufficient_evidence)
+        self.assertIn("references the proforma invoice", draft.answer)
+        self.assertIn("not the commercial invoice", draft.answer)
+        self.assertIn("not an invoice-number conflict", draft.answer)
+
+    def test_2026_muddassir_original_truck_receipt_required(self):
+        draft = extractive_draft(self.rag, "LC original truck receipt 212714 non-negotiable copy freight prepaid", min_hits=1)
+        self.assertTrue(draft.sufficient_evidence)
+        self.assertIn("requires the original truck receipt", draft.answer)
+        self.assertIn("NON-NEGOTIABLE COPY", draft.answer)
+
     def test_2026_vama_mixed_package_sizes_reconcile(self):
         draft = extractive_draft(self.rag, "Vama invoice 004 1000 bags 50 kg 2700 bags 37 kg 149900 kg", min_hits=1)
         self.assertTrue(draft.sufficient_evidence)
