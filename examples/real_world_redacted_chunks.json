@@ -113,6 +113,54 @@
       "sensitivity": "normal",
       "provenance": "redacted-real-source-derived",
       "tenant_id": "demo"
+    },
+    {
+      "chunk_id": "rwd005-lc-radiation",
+      "source": "rwd-exim-005/documentary-credit",
+      "text": "The November 2022 documentary credit for case RWD-EXIM-005 requires Cs-137 to be strictly less than 50 Bq/kg.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "demo"
+    },
+    {
+      "chunk_id": "rwd005-radiation",
+      "source": "rwd-exim-005/radiation-certificate",
+      "text": "The radiation certificate for case RWD-EXIM-005 says the level is not above 50 Bq/kg and does not disclose the actual measured value. This does not prove the LC's strict less-than-50 requirement.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "demo"
+    },
+    {
+      "chunk_id": "rwd005-shared-issuer",
+      "source": "rwd-exim-005/certificate-set",
+      "text": "The health, phytosanitary and radiation certificates for case RWD-EXIM-005 share one surveyor and loss-assessor issuer; they are one correlated issuer cluster, not three independent confirmations.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "demo"
+    },
+    {
+      "chunk_id": "rwd005-receipt",
+      "source": "rwd-exim-005/truck-receipt",
+      "text": "The inspected truck receipt for case RWD-EXIM-005 is marked NON-NEGOTIABLE COPY. The documentary credit requires one original plus three non-negotiable copies; the original is not present in the inspected packet.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "demo"
+    },
+    {
+      "chunk_id": "rwd005-ledger",
+      "source": "rwd-exim-005/authorization-ledger",
+      "text": "The invoice sequence for case RWD-EXIM-005 contains an intermediate cumulative authorization usage value 0.29 transformed metric tonnes higher than the value implied by the previous cumulative figure plus the previous shipment. A later invoice reconciles to the expected sequence; the cause remains unresolved.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "demo"
+    },
+    {
+      "chunk_id": "rwd005-customs",
+      "source": "rwd-exim-005/customs-leo",
+      "text": "A customs Let Export Order record is present for case RWD-EXIM-005. Its invoice identity, package count and gross weight align with the reviewed invoice and packing list; the official digital signature was not independently verified in this review.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "demo"
     }
   ]
 }
