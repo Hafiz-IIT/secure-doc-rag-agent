@@ -813,7 +813,7 @@
     {
       "chunk_id": "rwd025-authorization-conflict",
       "source": "rwd-exim-025/two-invoice-authorization-fields",
-      "text": "Both RWD-EXIM-025 invoices print export authorization number AUTH-A but give different issue dates. Each invoice's used quantity plus balance sums to 1,000 MT at source scale, but the cumulative used quantity rises by 372.984 MT while the second shipment is 177.048 MT. The difference and issue-date conflict remain unresolved pending the official authorization and complete utilization ledger.",
+      "text": "The RWD-EXIM-025 linked invoice sequence prints the same authorization alias AUTH-A with issue date 2025-03-28 on shipment A and invoices 024–027, but 2023-09-07 on shipment B. Cumulative used quantity regresses from 64.0700 to 55.7627 transformed MT between shipment B and invoice 024. Within the 2025-03-28 sequence, invoice 024 to 025 has a 0.4551 transformed MT unexplained increment; invoice 025 to 026 and 026 to 027 reconcile exactly to their shipment quantities. The authorization version and ledger cause remain unresolved.",
       "sensitivity": "normal",
       "provenance": "redacted-real-source-derived",
       "tenant_id": "default"
@@ -830,6 +830,14 @@
       "chunk_id": "rwd026-receipt-form",
       "source": "rwd-exim-026/truck-receipt",
       "text": "The truck receipt for case RWD-EXIM-026 matches the packing list and invoice on 2,025 bags, 74,925 kg net and 75,127.50 kg gross, but is marked NON-NEGOTIABLE COPY. The documentary credit requires one original plus three non-negotiable copies; the attached copy does not establish the original and full presentation set.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd026-authorization-increment",
+      "source": "rwd-exim-026/invoice-027-authorization",
+      "text": "Invoice 027 in case RWD-EXIM-026 reports cumulative authorization usage 78.7175 transformed MT. Linked invoice 026 reports 71.2250 transformed MT, and invoice 027 shipment quantity is 7.4925 transformed MT. The cumulative increment exactly matches invoice 027; earlier version conflicts and ledger gaps remain open in RWD-EXIM-025.",
       "sensitivity": "normal",
       "provenance": "redacted-real-source-derived",
       "tenant_id": "default"
