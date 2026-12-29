@@ -681,6 +681,30 @@
       "sensitivity": "normal",
       "provenance": "redacted-real-source-derived",
       "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd019-coo-mismatch",
+      "source": "rwd-exim-019/draft-certificate-of-origin",
+      "text": "Case RWD-EXIM-019 is a December 2021 wheat-bran shipment. The invoice and packing list are GTE/005/2021-22 dated 29-Dec-2021 for 59.385 MT and 1,605 bags. The attached certificate of origin is marked DRAFT but names GTE/007/2021-22 dated 02-Feb-2022 for 59.940 MT and 1,620 bags. The CoO is not consistent with the shipment documents and must not be treated as valid for this invoice.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd019-supporting-certificates-match",
+      "source": "rwd-exim-019/phyto-radiation-fumigation-certificates",
+      "text": "For case RWD-EXIM-019, the phytosanitary, radiation and fumigation certificates dated 29-Dec-2021 match invoice GTE/005/2021-22 and net quantity 59.385 MT. The radiation certificate states Cs-134 and Cs-137 are below 10 Bq/kg. These certificates do not cure the mismatching draft certificate of origin.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd019-truck-receipt-copy",
+      "source": "rwd-exim-019/truck-receipt-216548",
+      "text": "Truck receipt 216548 dated 29-Dec-2021 matches invoice GTE/005/2021-22 on shipment identity and quantity, but the attached document is marked NON-NEGOTIABLE COPY. The original is not observed in the customs-clearance packet.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
     }
   ]
 }
