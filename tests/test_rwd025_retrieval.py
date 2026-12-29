@@ -40,7 +40,7 @@ class Rwd025RetrievalTests(unittest.TestCase):
     def test_authorization_usage_conflict(self):
         draft = extractive_draft(self.rag, "RWD-EXIM-025 authorization AUTH-A cumulative usage issue date conflict", min_hits=1)
         self.assertTrue(draft.sufficient_evidence)
-        self.assertIn("372.984 MT", draft.answer)
+        self.assertIn("regresses from 64.0700 to 55.7627", draft.answer)
         self.assertIn("remain unresolved", draft.answer)
 
 
