@@ -358,8 +358,15 @@ class RealWorldEvidenceRetrievalTests(unittest.TestCase):
     def test_2026_vama_packing_list_OCR_candidates_remain_unconfirmed(self):
         draft = extractive_draft(self.rag, "RWD-EXIM-024 packing list OCR LC reference buyer BIN candidate conflict", min_hits=1)
         self.assertTrue(draft.sufficient_evidence)
-        self.assertIn("OCR candidate conflicts only", draft.answer)
-        self.assertIn("must not be treated as confirmed", draft.answer)
+        self.assertIn("Visual review", draft.answer)
+        self.assertIn("false candidate mismatches", draft.answer)
+
+
+    def test_2026_vama_truck_receipt_copy_form_is_explicit(self):
+        draft = extractive_draft(self.rag, "RWD-EXIM-024 truck receipt 227409 non-negotiable copy full clean set", min_hits=1)
+        self.assertTrue(draft.sufficient_evidence)
+        self.assertIn("NON-NEGOTIABLE COPY", draft.answer)
+        self.assertIn("does not establish", draft.answer)
 
     def test_2026_vama_missing_packet_documents_are_not_global_absence(self):
         draft = extractive_draft(self.rag, "RWD-EXIM-024 MT700 certificate of origin insurance shipment advice phytosanitary radiation health fumigation", min_hits=1)
