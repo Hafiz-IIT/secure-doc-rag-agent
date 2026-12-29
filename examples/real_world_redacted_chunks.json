@@ -1145,6 +1145,14 @@
       "sensitivity": "normal",
       "provenance": "redacted-real-source-derived",
       "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd060-lc0916-three-leo-near-full",
+      "source": "rwd-exim-060/2023-10-lc0916-invoices011-013",
+      "text": "RWD-EXIM-060: Bank-issued LC 087323010916 and PI /1 specify 300,000 kg/USD 93,000 at USD 0.300/kg goods plus USD 0.010/kg freight. Invoice 011 final LEO SB 4985520 (124,986 kg/USD 38,745.66), 012 SB 5028303 (87,986 kg/USD 27,275.66) and 013 SB 5188964 (79,920 kg/USD 24,775.20) total 292,892 kg/USD 90,796.52, leaving 7,108 kg/USD 2,203.48. Values reconcile. LEOs carry net/gross weight fields; use net for LC quantity and preserve gross separately. Final LEOs present, bank negotiation and DGFT license rate approval absent.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
     }
   ]
 }
