@@ -29,6 +29,14 @@ class Rwd025RetrievalTests(unittest.TestCase):
         self.assertIn("Both are visibly marked NON-NEGOTIABLE COPY", draft.answer)
         self.assertIn("do not establish compliant full presentation", draft.answer)
 
+
+    def test_extended_authorization_sequence_retrieves_regression_and_gap(self):
+        draft = extractive_draft(self.rag, "RWD-EXIM-025 authorization AUTH-A invoice 024 025 026 027 cumulative usage", min_hits=1)
+        self.assertTrue(draft.sufficient_evidence)
+        self.assertIn("regresses", draft.answer)
+        self.assertIn("0.4551", draft.answer)
+        self.assertIn("remain unresolved", draft.answer)
+
     def test_authorization_usage_conflict(self):
         draft = extractive_draft(self.rag, "RWD-EXIM-025 authorization AUTH-A cumulative usage issue date conflict", min_hits=1)
         self.assertTrue(draft.sufficient_evidence)
