@@ -873,6 +873,14 @@
       "sensitivity": "normal",
       "provenance": "redacted-real-source-derived",
       "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd017-018-pi-version",
+      "source": "rwd-exim-017-and-018/invoice-115-and-120-cross-case",
+      "text": "Cases RWD-EXIM-017 and RWD-EXIM-018 state the same documentary-credit number and date, but their invoice packets cite different suffixes of the same proforma-invoice series: invoice 120 cites PI version 9 and invoice 115 cites PI version 7, both dated 22 May 2024. The original bank-issued MT700, original PI versions and amendments were not available in the inspected packets. This is an unresolved cross-case reference/version conflict; it does not establish an LC breach or shipment overrun.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
     }
   ]
 }
