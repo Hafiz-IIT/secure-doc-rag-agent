@@ -119,6 +119,28 @@ class RealWorldEvidenceRetrievalTests(unittest.TestCase):
         self.assertIn("DRAFT", origin.answer)
         self.assertIn("final issued certificate was not observed", origin.answer)
 
+    def test_2021_jute_import_two_lots_reconcile_and_stay_separate(self):
+        lot02 = extractive_draft(self.rag, "invoice lot 02 truck challan SAFTA Indian Bill of Entry", min_hits=1)
+        lot03 = extractive_draft(self.rag, "invoice lot 03 truck challan SAFTA Indian Bill of Entry", min_hits=1)
+        self.assertTrue(lot02.sufficient_evidence)
+        self.assertTrue(lot03.sufficient_evidence)
+        self.assertIn("6,972 kg", lot02.answer)
+        self.assertIn("6,972 kg", lot03.answer)
+        self.assertNotEqual(lot02.citations, lot03.citations)
+
+    def test_2021_jute_oil_tests_are_reported_without_invented_threshold(self):
+        draft = extractive_draft(self.rag, "government jute laboratory oil content dry weight 1.92 1.86", min_hits=1)
+        self.assertTrue(draft.sufficient_evidence)
+        self.assertIn("1.92 percent", draft.answer)
+        self.assertIn("1.86 percent", draft.answer)
+        self.assertIn("no acceptance threshold", draft.answer)
+
+    def test_2021_jute_tariff_code_is_flagged_not_decided(self):
+        draft = extractive_draft(self.rag, "HS 6305.10.00 SAFTA 63051000 Indian CTH 63051040", min_hits=1)
+        self.assertTrue(draft.sufficient_evidence)
+        self.assertIn("requires a customs tariff subheading review", draft.answer)
+        self.assertIn("do not establish misclassification", draft.answer)
+
     def test_2021_customs_record_coverage_is_partial(self):
         draft = extractive_draft(self.rag, "customs LEO invoices 006 007 missing invoice 005", min_hits=1)
         self.assertTrue(draft.sufficient_evidence)
