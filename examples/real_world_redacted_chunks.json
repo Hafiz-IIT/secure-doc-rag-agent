@@ -1033,6 +1033,14 @@
       "sensitivity": "normal",
       "provenance": "redacted-real-source-derived",
       "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd046-lc0965-conditional-cumulative-overdraw",
+      "source": "rwd-exim-046/2024-06-lc0965-invoices029-030",
+      "text": "RWD-EXIM-046: Bank-issued MT700 and PI /3 specify 150,000 kg/USD 55,500 at USD 0.365/kg goods plus USD 0.005/kg freight. Invoice 029 (105,931 kg/USD 39,194.47) and 030 (46,000 kg/USD 17,020) total 151,931 kg/USD 56,214.47, conditionally exceeding original LC/PI by 1,931 kg/USD 714.47 if both drawings use unchanged credit. Each invoice individually matches rate. Need amendments/replacement credits and bank drawing ledger before concluding overdraw.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
     }
   ]
 }
