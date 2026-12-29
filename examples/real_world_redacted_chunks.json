@@ -793,6 +793,30 @@
       "sensitivity": "normal",
       "provenance": "redacted-real-source-derived",
       "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd025-duplicate-invoice",
+      "source": "rwd-exim-025/two-commercial-invoices",
+      "text": "Case RWD-EXIM-025 contains two distinct AYAZ wheat-bran shipment packets dated 10-Sep-2025 and 11-Sep-2025. Both commercial invoices use invoice number TOGE/021/2025-26, but differ in quantity, value, LC number, issuing bank and proforma-invoice suffix. The available packet confirms an invoice-identifier collision; it does not establish whether one invoice was renumbered, reissued or incorrectly duplicated.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd025-duplicate-truck-receipt",
+      "source": "rwd-exim-025/two-truck-receipts",
+      "text": "The two RWD-EXIM-025 shipment packets both attach truck receipt number 225115, but one is dated 10-Sep-2025 for 75,024 kg net and the other is dated 11-Sep-2025 for 177,048 kg net. Both are visibly marked NON-NEGOTIABLE COPY. Their respective documentary credits require a full clean receipt set or an original plus three copies. The copies do not establish compliant full presentation.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd025-authorization-conflict",
+      "source": "rwd-exim-025/two-invoice-authorization-fields",
+      "text": "Both RWD-EXIM-025 invoices print export authorization number 0151027802 but give different issue dates. Each invoice's used quantity plus balance sums to 1,000 MT at source scale, but the cumulative used quantity rises by 372.984 MT while the second shipment is 177.048 MT. The difference and issue-date conflict remain unresolved pending the official authorization and complete utilization ledger.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
     }
   ]
 }
