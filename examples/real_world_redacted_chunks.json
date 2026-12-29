@@ -985,6 +985,14 @@
       "sensitivity": "normal",
       "provenance": "redacted-real-source-derived",
       "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd041-near-full-lc-and-fresh-invoice-version",
+      "source": "rwd-exim-041/2024-06-07-lc0250-two-partial-shipments",
+      "text": "RWD-EXIM-041: Bank-ACKed LC and PI /4 specify 150,000 kg/USD 50,250 at USD 0.330/kg goods plus USD 0.005/kg freight. Invoice 033 and invoice 047 total 146,076 kg/USD 48,935.46, leaving 3,924 kg/USD 1,314.54. Invoice 047 appears in original and later fresh email packets with the same invoice number, quantity and value; the fresh packet supersedes the original and must not be counted as another shipment.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
     }
   ]
 }
