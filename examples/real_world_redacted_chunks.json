@@ -1013,7 +1013,7 @@
     {
       "chunk_id": "rwd043-three-invoice-lc1194-reconciliation",
       "source": "rwd-exim-043/2024-07-lc1194-partial-shipments",
-      "text": "RWD-EXIM-043: Bank-issued MT700 LC and PI specify 300,000 kg/USD 99,300 at FCA goods USD 0.326/kg plus freight USD 0.005/kg. Invoices 039 (61,945 kg/USD 20,441.85), 040 (75,000 kg/USD 24,750) and fresh 044 (100,078 kg/USD 33,125.82) total 237,023 kg/USD 78,317.67, leaving 62,977 kg/USD 20,982.33. Invoice 040 and 044 match LC rate; invoice 039 totals USD 0.330/kg vs LC USD 0.331/kg, a USD 61.95 variance needing confirmation. Invoice 044 email says ignore earlier invoice 042 mail; do not double-count prior packet.",
+      "text": "RWD-EXIM-043: Bank-issued MT700 LC and PI specify 300,000 kg/USD 99,300 at FCA goods USD 0.326/kg plus freight USD 0.005/kg. Invoices 039 (61,945 kg/USD 20,441.85), 040 (75,000 kg/USD 24,750) and fresh 044 (100,078 kg/USD 33,125.82) total 237,023 kg/USD 78,317.67, leaving 62,977 kg/USD 20,982.33. Invoices 039 and 040 total USD 0.330/kg vs LC USD 0.331/kg, short by USD 61.95 and USD 75 respectively (USD 136.95 combined); invoice 044 matches. Confirm any pricing amendment/discount. Invoice 044 email says ignore earlier invoice 042 mail; do not double-count prior packet.",
       "sensitivity": "normal",
       "provenance": "redacted-real-source-derived",
       "tenant_id": "default"
