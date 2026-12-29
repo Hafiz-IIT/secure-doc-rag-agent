@@ -841,6 +841,30 @@
       "sensitivity": "normal",
       "provenance": "redacted-real-source-derived",
       "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd027-pi-rate-conflict",
+      "source": "rwd-exim-027/invoice-069-and-prior-pi",
+      "text": "Case RWD-EXIM-027: invoice INV-GAMMA-069 dated 07-Oct-2024 cites PI-GAMMA-009-3 dated 12-May-2024 and displays goods at USD 0.275/kg plus freight USD 0.005/kg. The same PI copy and prior linked LC specify goods at USD 0.295/kg plus freight USD 0.005/kg. Invoice 069 cites a different LC, but that LC and any revised PI/amendment were not attached to the inspected email. The governing price remains unresolved; do not label this a proven LC breach.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd027-email-attachment-mismatch",
+      "source": "rwd-exim-027/invoice-069-email-manifest",
+      "text": "The RWD-EXIM-027 invoice-069 email body lists five document classes: commercial invoice, packing list, truck receipt, LC copy and proforma invoice. The retrieved email message contains only three attachments: commercial invoice, packing list and truck receipt. The LC copy and PI are not attached to this message; this does not establish their absence from the wider transaction or other emails.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd027-shipment-arithmetic",
+      "source": "rwd-exim-027/invoice-069-packing-list",
+      "text": "RWD-EXIM-027 invoice 069 and packing list agree on 1,351 bags × 37 kg = 49,987 kg net, 50,122.10 kg gross and transformed invoice total USD 1,399.636. The attached truck receipt is marked NON-NEGOTIABLE COPY. The governing LC for invoice 069 was not attached, so its receipt-form requirement cannot be inferred.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
     }
   ]
 }
