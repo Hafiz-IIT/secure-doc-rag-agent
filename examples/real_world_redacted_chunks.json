@@ -1089,6 +1089,14 @@
       "sensitivity": "normal",
       "provenance": "redacted-real-source-derived",
       "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd053-lc0451-cross-fiscal-year-utilization",
+      "source": "rwd-exim-053/2025-03-lc0451-invoices007-009-001",
+      "text": "RWD-EXIM-053: Bank-issued MT700 LC 086325010451 and PI /005 specify 500,000 kg/USD 150,000 at USD 0.295/kg goods plus USD 0.005/kg freight. Invoice 007 (148,524 kg/USD 44,557.20), 008 (50,024 kg/USD 15,007.20), 009 (147,024 kg/USD 44,107.20) and invoice 001 in 2025-26 series (50,024 kg/USD 15,007.20) total 395,596 kg/USD 118,678.80, leaving 104,404 kg/USD 31,321.20. All values reconcile. The same LC spans invoice fiscal-year series 2024-25 and 2025-26; cumulative credit tracking must group by LC, not invoice-year prefix.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
     }
   ]
 }
