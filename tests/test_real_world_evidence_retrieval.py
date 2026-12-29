@@ -67,7 +67,7 @@ class RealWorldEvidenceRetrievalTests(unittest.TestCase):
     def test_unrepresented_fact_returns_no_answer(self):
         draft = extractive_draft(
             self.rag,
-            "truck registration number and driver passport",
+            "vessel imo registration",
             min_hits=1,
         )
         self.assertFalse(draft.sufficient_evidence)
