@@ -119,6 +119,19 @@ class RealWorldEvidenceRetrievalTests(unittest.TestCase):
         self.assertIn("DRAFT", origin.answer)
         self.assertIn("final issued certificate was not observed", origin.answer)
 
+    def test_2023_janata_jute_safta_reference_mismatch_is_retrieved(self):
+        draft = extractive_draft(self.rag, "SAFTA certificate reference 11731 BOE Info Type 11734", min_hits=1)
+        self.assertTrue(draft.sufficient_evidence)
+        self.assertIn("11731", draft.answer)
+        self.assertIn("11734", draft.answer)
+        self.assertIn("truncated", draft.answer)
+
+    def test_2023_janata_jute_customs_prior_bill_not_out_of_charge(self):
+        draft = extractive_draft(self.rag, "Bill of Entry Prior Bill payment out of charge", min_hits=1)
+        self.assertTrue(draft.sufficient_evidence)
+        self.assertIn("Prior Bill", draft.answer)
+        self.assertIn("do not establish final payment", draft.answer)
+
     def test_2021_saraf_153c_attachment_mismatch_is_retrieved(self):
         draft = extractive_draft(self.rag, "email subject invoice 153C attachment invoice 153E separate SB-5993591", min_hits=1)
         self.assertTrue(draft.sufficient_evidence)
