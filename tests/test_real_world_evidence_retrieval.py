@@ -119,6 +119,26 @@ class RealWorldEvidenceRetrievalTests(unittest.TestCase):
         self.assertIn("DRAFT", origin.answer)
         self.assertIn("final issued certificate was not observed", origin.answer)
 
+    def test_2021_saraf_153c_attachment_mismatch_is_retrieved(self):
+        draft = extractive_draft(self.rag, "email subject invoice 153C attachment invoice 153E separate SB-5993591", min_hits=1)
+        self.assertTrue(draft.sufficient_evidence)
+        self.assertIn("subject says invoice 153C", draft.answer)
+        self.assertIn("attached four-page PDF is invoice 153E", draft.answer)
+        self.assertIn("SB-5993591", draft.answer)
+
+    def test_2021_saraf_153d_gross_difference_is_preserved(self):
+        draft = extractive_draft(self.rag, "invoice 153D vehicle checklist gross weight difference", min_hits=1)
+        self.assertTrue(draft.sufficient_evidence)
+        self.assertIn("50.0175", draft.answer)
+        self.assertIn("50.025", draft.answer)
+        self.assertIn("7.5 kg", draft.answer)
+
+    def test_2021_saraf_155_checklists_are_incomplete(self):
+        draft = extractive_draft(self.rag, "invoice 155C and 155D export checklist page 1 of 2 missing page", min_hits=1)
+        self.assertTrue(draft.sufficient_evidence)
+        self.assertIn("page 1 of 2", draft.answer)
+        self.assertIn("does not include the full vehicle/package total", draft.answer)
+
     def test_2021_jute_import_two_lots_reconcile_and_stay_separate(self):
         lot02 = extractive_draft(self.rag, "invoice lot 02 truck challan SAFTA Indian Bill of Entry", min_hits=1)
         lot03 = extractive_draft(self.rag, "invoice lot 03 truck challan SAFTA Indian Bill of Entry", min_hits=1)
