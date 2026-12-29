@@ -977,6 +977,14 @@
       "sensitivity": "normal",
       "provenance": "redacted-real-source-derived",
       "tenant_id": "default"
+    },
+    {
+      "chunk_id": "rwd040-two-partial-near-full-lc-utilization",
+      "source": "rwd-exim-040/2024-06-lc0252-two-partial-invoices",
+      "text": "RWD-EXIM-040: Bank-ACKed LC and PI /5 specify 150,000 kg/USD 50,250 at USD 0.330/kg goods plus USD 0.005/kg freight. Two invoices total 147,560 kg/USD 49,432.60, leaving 2,440 kg/USD 817.40. Both invoice values reconcile at USD 0.335/kg combined. This is a positive near-full credit utilization case; final bank negotiation/payment and customs release remain unverified.",
+      "sensitivity": "normal",
+      "provenance": "redacted-real-source-derived",
+      "tenant_id": "default"
     }
   ]
 }
