@@ -61,7 +61,7 @@ Do not load real confidential customer documents into this prototype as though i
 
 ## Redacted real-world evidence retrieval fixtures
 
-The repository now includes transformed, redacted evidence chunks from 27 case records spanning 2021–2026. Tests cover cross-document weight and invoice arithmetic, conflicting LC references, stale workbook tabs, unsigned certificates, missing original transport documents, SWIFT corrections, DGFT authorization validity and cumulative usage, and strict radiation-threshold wording. The source PDFs remain private; these are document-supported evidence fixtures, not raw customer records or independently adjudicated gold labels. See [`examples/real_world_redacted_chunks.json`](examples/real_world_redacted_chunks.json). Do not ingest original confidential PDFs into this prototype.
+The repository now includes 144 transformed, redacted evidence chunks derived from 60 source-case identifiers (RWD-EXIM-001 through RWD-EXIM-060), spanning 2021–2026. Tests cover cross-document weight and invoice arithmetic, conflicting LC references, stale workbook tabs, unsigned certificates, missing original transport documents, SWIFT corrections, DGFT authorization validity and cumulative usage, and strict radiation-threshold wording. The source PDFs remain private; these are document-supported evidence fixtures, not raw customer records or independently adjudicated gold labels. See [`examples/real_world_redacted_chunks.json`](examples/real_world_redacted_chunks.json). Do not ingest original confidential PDFs into this prototype.
 
 ## 2021–2022 multi-shipment LC evidence
 
