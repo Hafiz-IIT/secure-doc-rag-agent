@@ -15,7 +15,7 @@ Document chunks + metadata
         ↓
 Sensitivity filter
         ↓
-Lexical retrieval
+Lexical retrieval / optional hybrid ranking
         ↓
 Ranked evidence
         ↓
@@ -38,7 +38,8 @@ python -m unittest discover -s tests -v
 - chunk ingestion
 - source/provenance metadata
 - sensitivity-aware filtering
-- token-overlap retrieval
+- Unicode-aware token-overlap retrieval, with optional cosine-similarity hybrid ranking via an injected embedding provider
+- in-memory tenant and principal/owner filtering, including explicit allowed-reader sharing
 - ranked hits
 - evidence packets
 - minimum-evidence gate
@@ -49,11 +50,11 @@ python -m unittest discover -s tests -v
 
 This repository is an inspectable retrieval prototype, not a production secure-RAG service.
 
-- Retrieval is lexical token-overlap ranking, not semantic/vector search or hybrid retrieval.
+- Default retrieval is lexical token-overlap ranking. An optional embedding provider implementing `embed(text)` enables in-memory hybrid lexical/cosine ranking. The test exercises an injected provider; no external embedding service, vector database, or real-model retrieval benchmark is implied.
 - The response layer concatenates retrieved source snippets extractively; it does not call an LLM or independently verify that a snippet entails the query.
 - Explicit retrieval scopes now require an HMAC-signed, expiring capability issued by RetrievalAuthority and verified by SecureDocRAG. Unsigned, tampered, expired, or unverifiable capabilities fail closed.
 - The capability signature protects scope claims in transit; it does **not** authenticate the human or service principal. The trusted issuer must authenticate identity and policy before issuing a capability, and keys must be managed outside untrusted request handlers.
-- Tenant and sensitivity filtering remain in-memory application controls, not a substitute for a deployed identity provider, policy engine, database isolation and storage boundary.
+- Tenant, principal/owner, allowed-reader and sensitivity filtering remain in-memory application controls, not a substitute for a deployed identity provider, policy engine, database isolation and storage boundary.
 - The implementation is in-memory. It does not provide encrypted persistence, production key rotation/KMS integration, OCR, document malware scanning, redaction, or formal privacy guarantees.
 - Source/provenance fields are supplied metadata; they are not cryptographic proof of origin or truth.
 
